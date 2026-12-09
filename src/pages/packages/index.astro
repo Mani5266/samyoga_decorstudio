@@ -1,0 +1,198 @@
+---
+import Faq from "../../components/Faq.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { site, waLink } from "../../config";
+import { services } from "../../data/services";
+
+const tiers = [
+  {
+    slug: "intimate-home",
+    name: "Intimate Home",
+    audience: "Home functions, small guest counts",
+    description: "A considered setup for intimate family celebrations at home, checked against your room or lawn.",
+  },
+  {
+    slug: "classic",
+    name: "Classic",
+    audience: "The standard hall / lawn setup - expected most-booked only when Samyoga confirms it",
+    description: "A complete traditional setup for the standard hall or lawn scale. No borrowed marketplace numbers.",
+  },
+  {
+    slug: "grand",
+    name: "Grand",
+    audience: "Venue-scale, dense florals, large backdrops",
+    description: "A larger celebration scope with richer florals, backdrops and accents, quoted against your venue.",
+  },
+];
+
+const whatMovesPrice = [
+  "Fresh vs artificial flowers",
+  "Size of backdrop and venue",
+  "City and travel",
+  "Guest seating",
+  "How many functions are booked together",
+  "Custom theme requirements",
+  "Setup and takedown",
+  "Transport inside Hyderabad and Karimnagar, and between the cities",
+  "Minimum booking value, if any",
+];
+
+const faqs = [
+  {
+    question: "How much does decor cost?",
+    answer:
+      "No number is displayed until Samyoga supplies owner-approved from-prices per function, Home vs Hall, and fresh vs artificial flowers. Send a photo of your venue on WhatsApp - get an exact quote.",
+  },
+  {
+    question: "What is included - setup, takedown, transport?",
+    answer:
+      "Each tier will itemise includes and exclusions. Whether setup and takedown are included in every price, transport inside Hyderabad or Karimnagar is included, or transport between the cities applies, is confirmed before booking.",
+  },
+  {
+    question: "Fresh or artificial flowers?",
+    answer:
+      "State what the price assumes and what changes it. Fresh vs artificial flowers is confirmed for each function and tier.",
+  },
+  {
+    question: "Does booking multiple functions together change the price?",
+    answer:
+      "Samyoga will confirm any combined-function adjustment. Nothing is claimed here without owner-approved terms.",
+  },
+  {
+    question: "How early should I book in wedding season?",
+    answer:
+      "Ask Samyoga for honest guidance from real capacity, especially for muhurtham-season dates. No invented scarcity or countdowns.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Packages", item: "/packages/" },
+  ],
+};
+---
+
+<Layout
+  title={`Packages and Pricing - Traditional Telugu Decor | ${site.name}`}
+  description="Intimate Home, Classic and Grand packages for Samyoga traditional Telugu wedding and home-function decor in Hyderabad and Karimnagar. Owner-approved from-prices or an exact WhatsApp quote."
+  jsonLd={[faqSchema, breadcrumb]}
+>
+  <section class="page-hero compact-hero" aria-labelledby="packages-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Packages and Pricing</p>
+      <h1 id="packages-title">Clear tiers. Honest from-prices. No invented numbers.</h1>
+      <p class="lead">
+        Three tiers per function - Intimate Home, Classic, Grand. Until Samyoga supplies approved Home vs Hall prices, itemised includes, fresh vs artificial flowers and travel terms, packages run the quote model.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-whatsapp"
+          href={waLink("Hi Samyoga, I want a package quote. Please share details and price.")}
+          data-whatsapp
+          data-placement="hero"
+          data-service="packages"
+        >Check if your date is free</a>
+        <a class="btn btn-secondary" href="#packages-by-function">See tiers</a>
+      </div>
+    </div>
+    <Media alt="Traditional Telugu decoration setup for package enquiry" className="hero-media" width={1200} height={900} />
+  </section>
+
+  <section class="section quote-model" aria-labelledby="quote-model-title">
+    <h2 id="quote-model-title">Send a photo of your venue on WhatsApp - get an exact quote.</h2>
+    <p>No competitor's number may be displayed as Samyoga's price. Blank cells mean Samyoga does not claim that combination or price yet.</p>
+  </section>
+
+  <section class="section" id="packages-by-function" aria-labelledby="functions-title">
+    <div class="section-heading">
+      <p class="eyebrow">One row per function</p>
+      <h2 id="functions-title">Packages by function</h2>
+    </div>
+    <span id="intimate-home"></span>
+    <span id="classic"></span>
+    <span id="grand"></span>
+
+    {services.map((service) => (
+      <section class="function-packages" id={service.slug} aria-labelledby={`${service.slug}-packages-title`}>
+        <div class="function-heading">
+          <div>
+            <p class="eyebrow">{service.shortTitle}</p>
+            <h2 id={`${service.slug}-packages-title`}>{service.title}</h2>
+          </div>
+          <a href={`/${service.slug}/`}>See {service.shortTitle} details</a>
+        </div>
+        <Media alt={service.heroAlt} className="function-media" width={1200} height={900} />
+        <div class="price-tier-grid">
+          {tiers.map((tier) => {
+            const message = `Hi Samyoga, I am interested in the ${tier.name} package for ${service.title} in [city] on [date]. Please confirm what is included.`;
+            return (
+              <article class="price-tier" id={`${service.slug}-${tier.slug}`}>
+                <p class="eyebrow">{tier.name}</p>
+                <h3>{tier.name}</h3>
+                <p class="tier-audience">{tier.audience}</p>
+                <p>{tier.description}</p>
+                <div class="tier-price">
+                  <strong>Quote model</strong>
+                  <span>Send a photo of your venue on WhatsApp - get an exact quote.</span>
+                </div>
+                <section aria-label={`${tier.name} includes`}>
+                  <h4>Itemised includes</h4>
+                  <p>Owner-approved inclusions are pending; your quote will list what is included, what is not included, setup, takedown, transport, fresh vs artificial flowers and extras.</p>
+                </section>
+                <a
+                  class="btn btn-primary"
+                  href={waLink(message)}
+                  data-whatsapp
+                  data-placement="price"
+                  data-service={service.slug}
+                >Check if your date is free</a>
+              </article>
+            );
+          })}
+        </div>
+        <a
+          class="btn btn-whatsapp"
+          href={waLink(service.whatsappMessage)}
+          data-whatsapp
+          data-placement="price"
+          data-service={service.slug}
+        >Check if your date is free</a>
+      </section>
+    ))}
+  </section>
+
+  <section class="section what-moves-price" aria-labelledby="moves-price-title">
+    <div class="section-heading">
+      <p class="eyebrow">Printed beside every table</p>
+      <h2 id="moves-price-title">What changes the price</h2>
+    </div>
+    <ul class="check-list two-column">
+      {whatMovesPrice.map((item) => <li>{item}</li>)}
+    </ul>
+    <a
+      class="btn btn-primary"
+      href={waLink("Hi Samyoga, I want an exact quote. Please share what changes the price for my event.")}
+      data-whatsapp
+      data-placement="price"
+      data-service="packages"
+    >Check if your date is free</a>
+  </section>
+
+  <Faq faqs={faqs} message="Hi Samyoga, I want a package quote. Please share details and price." service="packages" title="Pricing questions" />
+  <FinalCta message="Hi Samyoga, I want a package quote. Please share details and price." service="packages" />
+</Layout>

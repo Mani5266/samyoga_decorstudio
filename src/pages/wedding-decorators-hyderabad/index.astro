@@ -1,0 +1,127 @@
+---
+import Faq from "../../components/Faq.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import GalleryGrid from "../../components/GalleryGrid.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { site, waLink } from "../../config";
+import { galleryItems, services } from "../../data/services";
+
+const city = "Hyderabad";
+const faqs = [
+  {
+    question: "Which Hyderabad functions do you decorate?",
+    answer:
+      "Wedding, Haldi, Mangala Snanam, Pellikoduku, Pellikuthuru, Sangeet, half-saree, birthday, home functions and traditional Telugu celebrations. Send your function and venue photo.",
+  },
+  {
+    question: "Do you decorate Hyderabad halls and homes?",
+    answer:
+      "Samyoga serves hall, lawn and home functions across Hyderabad. What fits depends on space, access, permissions and venue rules.",
+  },
+  {
+    question: "Can you match a Hyderabad venue's lighting and space?",
+    answer:
+      "Send a photo, dimensions if known, entrance access, available lighting and venue rules. Samyoga will confirm a practical setup.",
+  },
+  {
+    question: "What is the price in Hyderabad?",
+    answer:
+      "Send a photo of your venue or room, function, date and theme on WhatsApp for an exact quote. No number is shown without owner-approved pricing.",
+  },
+  {
+    question: "Which areas in Hyderabad are served?",
+    answer:
+      "Hyderabad is served. Specific localities, minimum booking value and any area-based travel conditions are confirmed in your quote.",
+  },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  areaServed: [city],
+  sameAs: [site.instagram],
+};
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Wedding decorators in Hyderabad", item: "/wedding-decorators-hyderabad/" },
+  ],
+};
+const cityItems = galleryItems.filter((item) => item.city === city);
+const message = `Hi Samyoga, I need decor in Hyderabad on [date]. Please share packages.`;
+---
+
+<Layout
+  title={`Wedding Decorators in Hyderabad - Traditional Telugu Decor | ${site.name}`}
+  description="Wedding decorators in Hyderabad for traditional Telugu weddings, Haldi, Mangala Snanam, Pellikoduku, Pellikuthuru, half-saree, home and hall functions. Check your date on WhatsApp."
+  jsonLd={[localBusiness, faqSchema, breadcrumb]}
+>
+  <section class="page-hero" aria-labelledby="hyderabad-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Hyderabad</p>
+      <h1 id="hyderabad-title">Wedding Decorators in Hyderabad</h1>
+      <p class="lead">
+        Traditional Telugu wedding and family-function decoration for Hyderabad halls, lawns, homes and venue-scale celebrations. Check if your date is free on WhatsApp; send a photo of your venue or room for an exact quote.
+      </p>
+      <p>
+        Samyoga serves Hyderabad with Kalamkari-inspired backdrops we create, brass deepams, marigold, banana leaf, jasmine, personalised name boards in English and Telugu script, and ritual-correct styling. From-prices and travel terms are confirmed in your quote.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink(message)} data-whatsapp data-placement="hero" data-service="wedding-decorators-hyderabad">Check if your date is free</a>
+        <a class="btn btn-secondary" href="/wedding-decorators-karimnagar/">Compare Karimnagar</a>
+      </div>
+    </div>
+    <Media alt="Hyderabad traditional Telugu function at a hall or home" className="hero-media" width={1200} height={900} />
+  </section>
+
+  <section class="section" aria-labelledby="hyderabad-scope-title">
+    <div class="section-heading">
+      <p class="eyebrow">Venue and hall-scale work</p>
+      <h2 id="hyderabad-scope-title">Built for Hyderabad homes, lawns, halls and venues</h2>
+    </div>
+    <div class="two-column-prose">
+      <p>
+        Hyderabad enquiries can range from intimate home functions to grand hall, lawn and venue-scale weddings. The right scale depends on guest count, entrance access, ceiling height, lighting, florals, backdrop size, setup time, cleanup and venue permissions.
+      </p>
+      <p>
+        Function-hall examples, named venues, areas served and locality details are added only when Samyoga confirms venue names and permission. No venue name-drops are invented.
+      </p>
+    </div>
+    <h3>Functions</h3>
+    <ul class="check-list two-column">
+      {services.map((service) => <li>{service.title}</li>)}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="hyderabad-areas-title">
+    <h2 id="hyderabad-areas-title">Service areas in Hyderabad</h2>
+    {site.hyderabadAreas.length > 0 ? (
+      <ul class="check-list two-column">{site.hyderabadAreas.map((area) => <li>{area}</li>)}</ul>
+    ) : (
+      <p>Hyderabad is served. Specific localities, minimums and any area-based travel conditions are confirmed in your quote.</p>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="hyderabad-gallery-title">
+    <div class="section-heading">
+      <p class="eyebrow">Hyderabad photos</p>
+      <h2 id="hyderabad-gallery-title">Hyderabad setups</h2>
+    </div>
+    <GalleryGrid items={cityItems} service="wedding-decorators-hyderabad" id="hyderabad-gallery" />
+  </section>
+
+  <Faq faqs={faqs} message={message} service="wedding-decorators-hyderabad" title="Hyderabad questions" />
+  <FinalCta message={message} service="wedding-decorators-hyderabad" />
+</Layout>

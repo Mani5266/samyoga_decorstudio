@@ -1,0 +1,211 @@
+---
+import { callHref, genericWhatsApp, site, waLink } from "../config";
+import { services } from "../data/services";
+import "../styles/site.css";
+
+type Props = {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  image?: string;
+  noindex?: boolean;
+};
+
+const { title, description, jsonLd = [], image, noindex = false } = Astro.props;
+const canonical =
+  site.siteUrl && !noindex
+    ? new URL(Astro.url.pathname, site.siteUrl.replace(/\/$/, "") + "/").toString()
+    : null;
+const socialImage = image && site.siteUrl ? new URL(image, site.siteUrl).toString() : null;
+const phoneHref = callHref();
+const page = Astro.url.pathname;
+const isHome = page === "/";
+const serviceLinks = services.map((service) => ({
+  href: `/${service.slug}/`,
+  label: service.shortTitle,
+}));
+const structuredData = jsonLd.map((item: Record<string, unknown>) => JSON.stringify(item));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {site.whatsappNumber && (
+      <meta name="samyoga-whatsapp-number" content={site.whatsappNumber.replace(/\D/g, "")} />
+    )}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Telugu:wght@400;500&display=swap"
+    />
+    {structuredData.map((item: string) => <script type="application/ld+json" set:html={item} />)}
+    {site.ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(site.ga4Id)}`}></script>
+        <script
+          is:inline
+          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(site.ga4Id)});`}
+        />
+      </>
+    )}
+    {site.metaPixelId && (
+      <script
+        is:inline
+        set:html={`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(site.metaPixelId)});fbq('track','PageView');`}
+      />
+    )}
+  </head>
+  <body data-page={page}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class={isHome ? "site-header site-header-home" : "site-header"}>
+      {isHome ? null : (
+      <a class="brand" href="/" aria-label={`${site.name} home`}>
+        {site.logoSrc ? (
+          <span class="brand-logo-frame">
+            <img class="brand-logo" src={site.logoSrc} alt={site.logoAlt} width="112" height="68" />
+          </span>
+        ) : (
+          <>
+            <span class="brand-seal" aria-hidden="true">S</span>
+            <span class="brand-text">
+              <strong>SAMYOGA</strong>
+              {site.tagline ? <small>{site.tagline}</small> : <small>Events &amp; Decor</small>}
+            </span>
+          </>
+        )}
+      </a>
+      )}
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <nav class="mobile-menu-panel" aria-label="Mobile navigation">
+          <a href="/">Home</a>
+          <p class="mobile-menu-label">Services</p>
+          {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          <a href="/gallery/">Gallery</a>
+          <a href="/packages/">Packages</a>
+          <a href="/reviews/">Reviews</a>
+          <a class="nav-cta mobile-menu-cta" href="/book-your-date/">Check My Date</a>
+          <a
+            class="btn btn-whatsapp mobile-menu-cta"
+            href={waLink(genericWhatsApp)}
+            data-whatsapp
+            data-placement="sticky"
+            data-service="general"
+          >WhatsApp</a>
+          {phoneHref && <a class="mobile-menu-cta" href={phoneHref} data-call data-placement="sticky">Call</a>}
+        </nav>
+      </details>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <details class="services-dropdown">
+          <summary>Services</summary>
+          <div class="services-menu">
+            {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          </div>
+        </details>
+        <a href="/gallery/">Gallery</a>
+        <a href="/packages/">Packages</a>
+        <a href="/reviews/">Reviews</a>
+        <a class="nav-cta" href="/book-your-date/">Check My Date</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="/" aria-label={`${site.name} home`}>
+            {site.logoSrc ? (
+              <span class="brand-logo-frame">
+                <img class="brand-logo" src={site.logoSrc} alt={site.logoAlt} width="112" height="68" loading="lazy" />
+              </span>
+            ) : (
+              <>
+                <span class="brand-seal" aria-hidden="true">S</span>
+                <span class="brand-text"><strong>SAMYOGA</strong><small>Events &amp; Decor</small></span>
+              </>
+            )}
+          </a>
+          <p>{site.positioning}</p>
+          <p>Based for both cities - decorating homes and halls across Hyderabad and Karimnagar.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+        <nav aria-label="Cities and company">
+          <h2>Cities</h2>
+          <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
+          <a href="/wedding-decorators-karimnagar/">Wedding decorators in Karimnagar</a>
+          <a href="/about/">About</a>
+          <a href="/book-your-date/">Book Your Date</a>
+          <h2>Connect</h2>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram {site.instagramHandle}</a>
+          <a
+            href={waLink(genericWhatsApp)}
+            data-whatsapp
+            data-placement="footer"
+            data-service="general"
+          >WhatsApp</a>
+          {phoneHref && <a href={phoneHref} data-call data-placement="footer">Call</a>}
+        </nav>
+        <div>
+          <h2>Service areas</h2>
+          <p>Hyderabad<br />Karimnagar</p>
+          <a class="btn btn-primary footer-button" href="/book-your-date/">Check if your date is free</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Samyoga Events &amp; Decor</span>
+        <span>Traditional Telugu decor, done grand.</span>
+      </div>
+    </footer>
+
+    <nav class="sticky-mobile" aria-label="Quick actions">
+      <a class="sticky-whatsapp" href={waLink(genericWhatsApp)} data-whatsapp data-placement="sticky" data-service="general">
+        WhatsApp
+      </a>
+      {phoneHref ? (
+        <a href={phoneHref} data-call data-placement="sticky">Call</a>
+      ) : (
+        <span aria-disabled="true">Call</span>
+      )}
+      <a href="/book-your-date/">Check My Date</a>
+    </nav>
+    <a
+      class="floating-whatsapp"
+      href={waLink(genericWhatsApp)}
+      data-whatsapp
+      data-placement="floating"
+      data-service="general"
+      aria-label="Chat on WhatsApp"
+    ></a>
+
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

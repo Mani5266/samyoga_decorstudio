@@ -1,0 +1,9 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+import { getService } from "../../data/services";
+
+const service = getService("pellikoduku-pellikuthuru-decor");
+if (!service) throw new Error("Missing service");
+---
+
+<ServicePage service={service} />

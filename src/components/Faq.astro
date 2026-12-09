@@ -1,0 +1,36 @@
+---
+import { waLink } from "../config";
+import type { Faq } from "../data/services";
+
+type Props = {
+  faqs: Faq[];
+  message?: string;
+  service?: string;
+  title?: string;
+};
+
+const {
+  faqs,
+  message = "Hi Samyoga, I want decor for my event. Please share details and price.",
+  service = "general",
+  title = "Frequently asked questions",
+} = Astro.props;
+---
+
+<section class="section faq-section" id="faq" aria-labelledby="faq-title">
+  <div class="section-heading">
+    <p class="eyebrow">Honest answers</p>
+    <h2 id="faq-title">{title}</h2>
+  </div>
+  <div class="faq-list">
+    {faqs.map((faq: Faq) => (
+      <details>
+        <summary>{faq.question}</summary>
+        <div class="faq-answer"><p>{faq.answer}</p></div>
+      </details>
+    ))}
+  </div>
+  <a class="btn btn-primary faq-cta" href={waLink(message)} data-whatsapp data-placement="faq" data-service={service}>
+    Check if your date is free
+  </a>
+</section>

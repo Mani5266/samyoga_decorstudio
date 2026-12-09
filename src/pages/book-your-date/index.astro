@@ -1,0 +1,193 @@
+---
+import FinalCta from "../../components/FinalCta.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { callHref, genericWhatsApp, site, waLink } from "../../config";
+import { cities, eventTypes } from "../../data/services";
+
+const phoneHref = callHref();
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Book Your Date", item: "/book-your-date/" },
+  ],
+};
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  areaServed: ["Hyderabad", "Karimnagar"],
+  ...(site.phoneNumber ? { telephone: site.phoneNumber } : {}),
+  ...(site.siteUrl ? { url: `${site.siteUrl.replace(/\/$/, "")}/book-your-date/` } : {}),
+  sameAs: [site.instagram],
+};
+---
+
+<Layout
+  title={`Book Your Date - Traditional Telugu Wedding & Event Decor | ${site.name}`}
+  description="Check if your date is free with Samyoga Events & Decor. Send your name, WhatsApp number, event type, date and Hyderabad or Karimnagar city on WhatsApp."
+  jsonLd={[localBusiness, breadcrumb]}
+>
+  <div class="toranam-page">
+    <section class="page-hero compact-hero book-hero" aria-labelledby="book-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Book Your Date</p>
+        <h1 id="book-title">Check if your date is free</h1>
+        <p class="lead">
+          Five fields. A pre-filled WhatsApp message. Hyderabad and Karimnagar homes, halls and venue-scale functions. No login, no invented availability, no online payment.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-whatsapp" href={waLink(genericWhatsApp)} data-whatsapp data-placement="hero" data-service="book-your-date">
+            Check if your date is free
+          </a>
+          {phoneHref ? (
+            <a class="btn btn-secondary" href={phoneHref} data-call data-placement="hero">Call us</a>
+          ) : (
+            <a class="btn btn-secondary" href="#quote">Send your details</a>
+          )}
+        </div>
+      </div>
+      <Media alt="Traditional Telugu function planning with maroon, marigold and brass accents" className="hero-media" width={1200} height={900} />
+    </section>
+
+    <section class="section book-layout" aria-labelledby="form-title">
+      <div class="book-form-panel">
+        <div class="section-heading">
+          <p class="eyebrow">The only five fields</p>
+          <h2 id="form-title">Get My Quote on WhatsApp</h2>
+        </div>
+        <form id="quote" class="enquiry-form" novalidate data-page="/book-your-date/">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="whatsapp_number">WhatsApp number</label>
+            <input
+              id="whatsapp_number"
+              name="whatsapp_number"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              pattern="[6-9][0-9]{9}"
+              maxlength="10"
+              required
+              aria-describedby="whatsapp_number_help whatsapp_number_error"
+            />
+            <small id="whatsapp_number_help">10-digit Indian WhatsApp number.</small>
+            <p class="field-error" id="whatsapp_number_error" data-error-for="whatsapp_number"></p>
+          </div>
+
+          <fieldset class="field chip-field">
+            <legend>Event type</legend>
+            <div class="chips">
+              {eventTypes.map((eventType, index) => (
+                <>
+                  <input
+                    id={`event-${index}`}
+                    name="event_type"
+                    type="radio"
+                    value={eventType}
+                    checked={eventType === "Wedding"}
+                    required
+                  />
+                  <label for={`event-${index}`}>{eventType}</label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="field chip-field">
+            <legend>Event date</legend>
+            <div class="date-row">
+              <input id="event_date" name="event_date" type="date" aria-describedby="event_date_help" />
+              <span class="not-fixed">
+                <input id="not_fixed_yet" name="not_fixed_yet" type="checkbox" value="yes" />
+                <label for="not_fixed_yet">Not fixed yet</label>
+              </span>
+            </div>
+            <small id="event_date_help">Leave the date blank or choose "Not fixed yet".</small>
+            <p class="field-error" data-error-for="event_date"></p>
+          </fieldset>
+
+          <fieldset class="field chip-field">
+            <legend>City / venue</legend>
+            <div class="chips">
+              {cities.map((city, index) => (
+                <>
+                  <input
+                    id={`city-${index}`}
+                    name="city"
+                    type="radio"
+                    value={city}
+                    checked={city === "Hyderabad"}
+                    required
+                  />
+                  <label for={`city-${index}`}>{city}</label>
+                </>
+              ))}
+            </div>
+            <label class="venue-label" for="venue">Optional venue name or area</label>
+            <input id="venue" name="venue" type="text" autocomplete="street-address" />
+          </fieldset>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="company_website">Company website</label>
+            <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <p class="form-error" data-form-error role="alert"></p>
+          <button class="btn btn-whatsapp form-submit" type="submit">Get My Quote on WhatsApp</button>
+          <p class="form-note">We open WhatsApp with your details filled in. Samyoga will confirm price, inclusions, travel and availability.</p>
+        </form>
+      </div>
+
+      <aside class="book-aside">
+        <h2>Direct contact</h2>
+        <a class="btn btn-whatsapp" href={waLink(genericWhatsApp)} data-whatsapp data-placement="hero" data-service="book-your-date">
+          Open WhatsApp
+        </a>
+        {phoneHref ? (
+          <a class="btn btn-primary" href={phoneHref} data-call data-placement="hero">Call us - tap to call</a>
+        ) : null}
+        {site.replyPromise ? <p><strong>Reply promise:</strong> {site.replyPromise}</p> : null}
+
+        <h2>Service areas</h2>
+        <p>Hyderabad and Karimnagar. Homes, lawns, halls and venue-scale functions. City pages:</p>
+        <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
+        <a href="/wedding-decorators-karimnagar/">Wedding decorators in Karimnagar</a>
+
+        {site.hyderabadAreas.length > 0 && (
+          <>
+            <h3>Hyderabad areas served</h3>
+            <ul>{site.hyderabadAreas.map((area) => <li>{area}</li>)}</ul>
+          </>
+        )}
+        {site.karimnagarAreas.length > 0 && (
+          <>
+            <h3>Karimnagar areas served</h3>
+            <ul>{site.karimnagarAreas.map((area) => <li>{area}</li>)}</ul>
+          </>
+        )}
+        {site.karimnagarTravelPolicy ? <p>{site.karimnagarTravelPolicy}</p> : null}
+      </aside>
+    </section>
+
+    <section class="section lead-magnet" aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Free: Telugu Wedding Decor Checklist + Budget Planner (PDF)</h2>
+      <p>A checklist lead magnet. The PDF content is owner-supplied; on WhatsApp it is delivered inside WhatsApp, keeping the conversation in the channel that books.</p>
+      <a
+        class="btn btn-primary"
+        href={waLink("Hi Samyoga, please send the Free Telugu Wedding Decor Checklist + Budget Planner (PDF).")}
+        data-whatsapp
+        data-placement="faq"
+        data-service="checklist"
+        data-lead-magnet
+      >Request the checklist</a>
+    </section>
+  </div>
+  <FinalCta service="book-your-date" />
+</Layout>

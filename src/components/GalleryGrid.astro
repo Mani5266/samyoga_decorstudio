@@ -1,0 +1,94 @@
+---
+import { waLink } from "../config";
+import type { GalleryItem } from "../data/services";
+
+type Props = {
+  items: GalleryItem[];
+  service?: string;
+  id?: string;
+};
+
+const { items, service = "gallery", id = "gallery-grid" } = Astro.props;
+
+function galleryMessage(item: GalleryItem) {
+  return `Hi Samyoga, I liked this setup on your website: ${item.functionName}, ${item.city}. I want something like this - please share price.`;
+}
+---
+
+<div class="gallery-grid" id={id}>
+  {items.map((item: GalleryItem, index: number) => (
+    <>
+      <article
+        class="gallery-tile"
+        data-gallery-tile
+        data-filters={["all", ...item.filters].join(" ")}
+        data-caption={item.caption}
+      >
+        {item.src ? (
+          <button
+            type="button"
+            class="photo-open"
+            data-lightbox
+            data-lightbox-src={item.src}
+            data-lightbox-caption={item.caption}
+            data-lightbox-wa={waLink(galleryMessage(item))}
+            data-service={service}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ) : (
+          <div class="photo-slot tile-slot" aria-hidden="true"></div>
+        )}
+        <figcaption>
+          <span>{item.caption}</span>
+          <small>{item.functionName} - {item.city} - {item.venueType}</small>
+        </figcaption>
+        <a
+          class="tile-wa"
+          href={waLink(galleryMessage(item))}
+          data-whatsapp
+          data-placement="gallery"
+          data-service={service}
+        >I want something like this</a>
+      </article>
+      {(index + 1) % 6 === 0 && (
+        <article class="gallery-tile gallery-cta" data-gallery-tile data-filters="all">
+          <p>Liked what you saw? Check your date.</p>
+          <a
+            href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")}
+            data-whatsapp
+            data-placement="gallery"
+            data-service={service}
+          >Check your date</a>
+        </article>
+      )}
+    </>
+  ))}
+</div>
+<section class="gallery-after-cta" aria-label="Gallery enquiry">
+  <a
+    class="btn btn-primary"
+    href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")}
+    data-whatsapp
+    data-placement="gallery"
+    data-service={service}
+  >Check if your date is free</a>
+</section>
+<dialog class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-close" aria-label="Close image" data-lightbox-close>Close</button>
+  <img alt="Expanded event photograph" />
+  <p></p>
+  <a
+    data-lightbox-whatsapp
+    data-whatsapp
+    data-placement="gallery"
+    href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")}
+  >I want something like this</a>
+</dialog>

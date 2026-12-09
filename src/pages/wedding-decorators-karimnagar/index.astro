@@ -1,0 +1,133 @@
+---
+import Faq from "../../components/Faq.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import GalleryGrid from "../../components/GalleryGrid.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { site, waLink } from "../../config";
+import { galleryItems } from "../../data/services";
+
+const city = "Karimnagar";
+const faqs = [
+  {
+    question: "Do you travel to Karimnagar for home functions?",
+    answer:
+      "Yes, Samyoga serves Karimnagar homes and halls. Home functions come first for Karimnagar families. Any travel fee or policy is confirmed in your quote.",
+  },
+  {
+    question: "Which Karimnagar venues have been decorated?",
+    answer:
+      "Local venue names are added only when Samyoga confirms them. Send your venue name, photo, date and function; Samyoga will confirm what is possible.",
+  },
+  {
+    question: "Is travel from Hyderabad included? What is the Karimnagar travel / fee policy?",
+    answer:
+      "Karimnagar travel and fees are confirmed per event. Whether transport inside Karimnagar, from Hyderabad, or between the cities is included depends on Samyoga's confirmed policy.",
+  },
+  {
+    question: "What Karimnagar home functions can you decorate?",
+    answer:
+      "Haldi, Mangala Snanam, Pellikoduku at home, Pellikuthuru, half-saree, birthday, Sangeet, wedding and other family functions. Send a room or lawn photo.",
+  },
+  {
+    question: "Can you match Karimnagar family traditions?",
+    answer:
+      "Share ritual requirements, preferred colours, name-board spelling, muhurtham timing and family instructions. Samyoga prepares what your traditions need.",
+  },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  areaServed: [city],
+  sameAs: [site.instagram],
+};
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Wedding decorators in Karimnagar", item: "/wedding-decorators-karimnagar/" },
+  ],
+};
+const cityItems = galleryItems.filter((item) => item.city === city);
+const message = `Hi Samyoga, I need decor in Karimnagar on [date]. Please share packages.`;
+---
+
+<Layout
+  title={`Wedding Decorators in Karimnagar - Home & Hall Decor | ${site.name}`}
+  description="Wedding decorators in Karimnagar for home functions, Pellikoduku, Mangala Snanam, Haldi, half-saree, weddings and traditional Telugu decoration. Check your date on WhatsApp."
+  jsonLd={[localBusiness, faqSchema, breadcrumb]}
+>
+  <section class="page-hero" aria-labelledby="karimnagar-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Karimnagar</p>
+      <h1 id="karimnagar-title">Wedding Decorators in Karimnagar</h1>
+      <p class="lead">
+        Home functions first, then halls and venues. Traditional Telugu decoration in Karimnagar for Pellikoduku, Mangala Snanam, Haldi, Pellikuthuru, half-saree, weddings, birthdays and family celebrations.
+      </p>
+      <p>
+        Send a photo of your room, lawn, hall or venue on WhatsApp. Check if your date is free; Samyoga will confirm ritual details, setup, takedown, transport, travel fees and price for Karimnagar.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink(message)} data-whatsapp data-placement="hero" data-service="wedding-decorators-karimnagar">Check if your date is free</a>
+        <a class="btn btn-secondary" href="/home-function-decor/">Send a photo of your room</a>
+      </div>
+    </div>
+    <Media alt="Karimnagar home or hall traditional family-function decoration" className="hero-media" width={1200} height={900} />
+  </section>
+
+  <section class="section" aria-labelledby="karimnagar-home-title">
+    <div class="section-heading">
+      <p class="eyebrow">Karimnagar home functions</p>
+      <h2 id="karimnagar-home-title">Genuinely local, not Hyderabad with the city name swapped</h2>
+    </div>
+    <div class="two-column-prose">
+      <p>
+        Karimnagar families often need intimate home-function styling rather than venue-scale production. Check room access, available space, floor type, electrical points, lighting, seating, parking, cleanup, muhurtham timing and whether outdoor decoration is permitted.
+      </p>
+      <p>
+        Verified Samyoga work includes Pellikoduku at home with a Telugu name board, tall brass deepam stands, marigold, mridangam, banana stem, mango leaves, coconut and flower baskets. Named work stories are separated from claims that every event includes every element.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="karimnagar-venues-title">
+    <h2 id="karimnagar-venues-title">Karimnagar venues and setup stories</h2>
+    {site.karimnagarAreas.length > 0 ? (
+      <ul class="check-list two-column">{site.karimnagarAreas.map((area) => <li>{area}</li>)}</ul>
+    ) : null}
+    <p>
+      Karimnagar hall, lawn and home examples are shown only when Samyoga supplies real photos and confirms venue names or permission. Setup stories are not invented.
+    </p>
+  </section>
+
+  <section class="section callout-section" aria-labelledby="travel-title">
+    <h2 id="travel-title">Karimnagar travel / fee policy</h2>
+    {site.karimnagarTravelPolicy ? (
+      <p>{site.karimnagarTravelPolicy}</p>
+    ) : (
+      <p>Samyoga serves Karimnagar. Travel from Hyderabad, travel inside Karimnagar, transport between the cities, travel charges, minimum booking value and any area restrictions are confirmed in your quote.</p>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="karimnagar-gallery-title">
+    <div class="section-heading">
+      <p class="eyebrow">Karimnagar photos</p>
+      <h2 id="karimnagar-gallery-title">Karimnagar setups</h2>
+    </div>
+    <GalleryGrid items={cityItems} service="wedding-decorators-karimnagar" id="karimnagar-gallery" />
+  </section>
+
+  <Faq faqs={faqs} message={message} service="wedding-decorators-karimnagar" title="Karimnagar questions" />
+  <FinalCta message={message} service="wedding-decorators-karimnagar" />
+</Layout>

@@ -1,0 +1,30 @@
+---
+import { callHref, waLink } from "../config";
+
+type Props = {
+  message?: string;
+  service?: string;
+};
+
+const {
+  message = "Hi Samyoga, I want decor for my event. Please share details and price.",
+  service = "general",
+} = Astro.props;
+const phoneHref = callHref();
+---
+
+<section class="final-cta" aria-labelledby="final-cta-title">
+  <p class="eyebrow">Your date, our decor.</p>
+  <h2 id="final-cta-title">Check if your date is free</h2>
+  <p>Tell Samyoga your function, city and date on WhatsApp. No invented prices - an honest quote for your setup.</p>
+  <div class="hero-actions">
+    <a class="btn btn-whatsapp" href={waLink(message)} data-whatsapp data-placement="final" data-service={service}>
+      Check if your date is free
+    </a>
+    {phoneHref ? (
+      <a class="btn btn-secondary on-maroon" href={phoneHref} data-call data-placement="final">Call us</a>
+    ) : (
+      <a class="btn btn-secondary on-maroon" href="/book-your-date/">Send your details</a>
+    )}
+  </div>
+</section>

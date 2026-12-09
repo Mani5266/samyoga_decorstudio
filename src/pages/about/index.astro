@@ -1,0 +1,104 @@
+---
+import FinalCta from "../../components/FinalCta.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { site, waLink } from "../../config";
+
+const steps = [
+  {
+    title: "Send a photo and date",
+    body: "Share your function, city or venue, date, photo of your room or hall, and any ritual or name-board needs on WhatsApp.",
+  },
+  {
+    title: "Get an honest quote",
+    body: "Samyoga confirms what is included, what is not included, setup, takedown, transport, fresh vs artificial flowers, scale and any extras.",
+  },
+  {
+    title: "Confirm your setup",
+    body: "Once Samyoga confirms your date and terms, your decoration plan is prepared for your home, lawn, hall or venue.",
+  },
+];
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "About", item: "/about/" },
+  ],
+};
+---
+
+<Layout
+  title={`About Samyoga Events & Decor - Traditional Telugu Decor | ${site.name}`}
+  description="Samyoga Events & Decor is a traditional Telugu decor studio serving Hyderabad and Karimnagar - Kalamkari backdrops, Mangala Snanam, Pellikoduku, Pellikuthuru, brass, banana leaf and marigold."
+  jsonLd={[breadcrumb]}
+>
+  <section class="page-hero compact-hero" aria-labelledby="about-title">
+    <div class="hero-copy">
+      <p class="eyebrow">About</p>
+      <h1 id="about-title">Traditional Telugu decoration, made grand - honestly.</h1>
+      <p class="lead">
+        Samyoga Events & Decor serves families in Hyderabad and Karimnagar. The signature is Kalamkari-inspired backdrops we create, brass deepams, banana leaf, marigold, jasmine, personalised name boards in English and Telugu script, ritual correctness and home functions done grand.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink("Hi Samyoga, I want to know more about your decor services. Please share details and price.")} data-whatsapp data-placement="hero" data-service="about">
+          Check if your date is free
+        </a>
+      </div>
+    </div>
+    <Media alt="Traditional Telugu decor detail with brass, marigold and banana leaf" className="hero-media" width={1200} height={900} />
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="section-heading">
+      <p class="eyebrow">The studio</p>
+      <h2 id="story-title">Warm, familial, precise about ritual - never salesy</h2>
+    </div>
+    <div class="two-column-prose">
+      <p>
+        Samyoga's work is not generic event decoration. Families can find Kalamkari backdrops, Mangala Snanam, Pellikoduku, Pellikuthuru, Haldi, traditional backdrops, antique accents, brass deepams, mridangam, kolam, mango leaves and coconut details - with your name, in Telugu, on the board.
+      </p>
+      <p>
+        Much of the strongest work is at homes and lawns, not only halls. Modern Sangeet and birthdays are real, but traditional, maroon-led, brass and banana-leaf styling leads the brand. Copy says Kalamkari-inspired backdrops we create; it does not claim GI origin.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="booking-title">
+    <div class="section-heading">
+      <p class="eyebrow">How a booking works</p>
+      <h2 id="booking-title">Three steps</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="section-heading">
+      <p class="eyebrow">Team</p>
+      <h2 id="team-title">Founder / team</h2>
+    </div>
+    {site.founderTeam.length > 0 ? (
+      <div class="team-grid">
+        {site.founderTeam.map((person) => (
+          <article>
+            {person.photo && <img src={person.photo} alt="" width="600" height="600" loading="lazy" />}
+            <h3>{person.name}</h3>
+            <p>{person.role}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>Launch in studio voice. Founder and team names, roles and photos are shown only if Samyoga supplies them; nothing is invented.</p>
+    )}
+  </section>
+
+  <FinalCta service="about" />
+</Layout>

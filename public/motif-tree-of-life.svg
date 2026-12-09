@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="presentation">
+  <g fill="none" stroke="#B98A2F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <circle cx="120" cy="120" r="92" />
+    <path d="M120 212V88" />
+    <path d="M120 150C88 142 72 118 62 88c34-4 58 12 58 42Z" />
+    <path d="M120 150c32-8 48-32 58-62-34-4-58 12-58 42Z" />
+    <path d="M120 122C92 110 84 84 86 54c28 8 44 30 34 58Z" />
+    <path d="M120 122c28-12 48-6 62 14-24 18-48 18-62-14Z" />
+    <path d="M120 112C98 86 98 60 112 34c20 22 22 48 8 78Z" />
+    <path d="M120 112c22-26 44-32 68-26-12 24-34 34-68 26Z" />
+    <path d="M120 104C108 76 116 52 138 32c10 26 2 48-18 72Z" />
+    <path d="M120 104c-22-28-22-52-6-76 18 24 22 46 6 76Z" />
+    <circle cx="120" cy="72" r="5" />
+    <circle cx="91" cy="92" r="4" />
+    <circle cx="150" cy="92" r="4" />
+    <circle cx="120" cy="151" r="4" />
+  </g>
+</svg>

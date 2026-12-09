@@ -1,0 +1,234 @@
+---
+import FinalCta from "../components/FinalCta.astro";
+import Faq from "../components/Faq.astro";
+import Media from "../components/Media.astro";
+import Layout from "../layouts/Layout.astro";
+import { genericWhatsApp, site, waLink } from "../config";
+import { services, workStories, type Faq as FaqItem } from "../data/services";
+
+const faqs: FaqItem[] = [
+  {
+    question: "How much does decor cost?",
+    answer:
+      "Send a photo of your venue or room, function, city and date for an exact quote. From-prices appear only when Samyoga supplies approved numbers. What can move the price: fresh vs artificial flowers, size of backdrop and venue, city and travel, guest seating, and how many functions are booked together.",
+  },
+  {
+    question: "Do you do functions at home?",
+        answer:
+          "Yes - home functions are a specialism; send a room photo for a fixed quote.",
+  },
+  {
+    question: "Do you travel to Karimnagar? Is there a travel charge?",
+    answer:
+      "Yes, Samyoga serves Hyderabad and Karimnagar. Travel fees or restrictions, if any, are confirmed in your quote.",
+  },
+  {
+    question: "What is included - setup, takedown, transport?",
+    answer:
+      "Your quote will itemise setup, takedown, transport, what is not included, and extras. Samyoga confirms these details before your date.",
+  },
+  {
+    question: "Fresh or artificial flowers?",
+    answer:
+      "What each price assumes and the upgrade path are stated in your quote. Fresh vs artificial flowers is one of the biggest price drivers.",
+  },
+];
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  description: site.positioning,
+  areaServed: ["Hyderabad", "Karimnagar"],
+  ...(site.phoneNumber ? { telephone: site.phoneNumber } : {}),
+  ...(site.siteUrl ? { url: site.siteUrl } : {}),
+  sameAs: [site.instagram],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
+const instagramTiles = [
+  {
+    src: "/images/instagram-scraped/haldi-mangala-snanam-kalamkari-backdrop.webp",
+    alt: "Kalamkari backdrop, soft colours and floral details from Samyoga Instagram",
+    caption: "Haldi or Mangala Snanam - Kalamkari backdrop, soft colours and floral details. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdwN3K0Oi26/",
+  },
+  {
+    src: "/images/instagram-scraped/mangala-snanam-marigold-welcome.webp",
+    alt: "Mangala Snanam welcome styling with florals and marigold strings from Samyoga Instagram",
+    caption: "Mangala Snanam - fresh florals, marigold strings and traditional welcome. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdwNOoqOLnu/",
+  },
+  {
+    src: "/images/instagram-scraped/pellikoduku-marigold-brass.webp",
+    alt: "Pellikoduku setup with marigold and brass accents from Samyoga Instagram",
+    caption: "Pellikoduku - marigold and brass accents. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdMKnAzu6gY/",
+  },
+  {
+    src: "/images/instagram-scraped/pellikoduku-backdrop.webp",
+    alt: "Pellikoduku backdrop from Samyoga Instagram",
+    caption: "Pellikoduku backdrop. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdMLSPkum6W/",
+  },
+  {
+    src: "/images/instagram-scraped/sangeet-neon-arches.webp",
+    alt: "Sangeet clean geometric neon arches, red floral accents and printed aisle from Samyoga Instagram",
+    caption: "Sangeet - clean geometric neon arches, red floral accents and printed aisle. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DciMeUJxeaS/",
+  },
+  {
+    src: "/images/instagram-scraped/sangeet-starry-entrance.webp",
+    alt: "Sangeet starry entrance and simple styling from Samyoga Instagram",
+    caption: "Sangeet - starry entrance and simple styling. Source: Samyoga Instagram; city/venue type to verify.",
+    postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DciLPVtRabt/",
+  },
+];
+---
+
+<Layout
+  title="Traditional Telugu Wedding & Event Decor in Hyderabad & Karimnagar | Samyoga Events & Decor"
+  description="Samyoga Events & Decor creates traditional Telugu wedding, Haldi, Mangala Snanam, Pellikoduku, Sangeet, half-saree, birthday and home-function decor for Hyderabad and Karimnagar. Check if your date is free on WhatsApp."
+  jsonLd={[localBusiness, faqSchema]}
+>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Traditional Telugu decor - Hyderabad + Karimnagar</p>
+      <h1 id="home-title">Traditional Telugu decor, done grand.</h1>
+      <p class="lead">
+        Kalamkari-inspired backdrops we create, brass deepams, marigold, banana leaf and ritual-correct styling for Pellikoduku, Haldi, weddings, Mangala Snanam, Pellikuthuru, half-saree, Sangeet, birthdays and home functions.
+      </p>
+      <p class="trust-line">Your name, in Telugu, on the board.</p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink(genericWhatsApp)} data-whatsapp data-placement="hero" data-service="general">
+          Check if your date is free
+        </a>
+        <a class="btn btn-secondary" href="#work">See Our Work</a>
+      </div>
+    </div>
+    {site.logoSrc ? (
+      <figure class="media hero-media hero-logo-media">
+        <div class="hero-logo-frame">
+          <img
+            class="hero-logo"
+            src={site.logoSrc}
+            alt={site.logoAlt}
+            width="1337"
+            height="802"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+    ) : (
+      <Media
+        alt="Traditional Telugu wedding or family-function setup with Kalamkari-inspired backdrop, marigold and brass accents"
+        className="hero-media"
+        priority
+        width={1200}
+        height={900}
+      />
+    )}
+  </section>
+
+  <section class="trust-bar" aria-label="Trusted details">
+    <span>Hyderabad + Karimnagar</span>
+    <span>7 traditional-family functions</span>
+    <span>Wedding - Haldi - Pellikoduku</span>
+    <span>Mangala Snanam - Pellikuthuru - Half-Saree</span>
+    <span>Sangeet - Birthdays - Home Functions</span>
+    {site.setupIncluded === true && <span>Setup and takedown included</span>}
+  </section>
+
+  <section class="section services-section" id="services" aria-labelledby="services-title">
+    <div class="section-heading">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title">What Samyoga decorates</h2>
+      <p>Traditional, maroon-led, brass and banana-leaf styling is the brand's verified signature. Modern Sangeet and birthdays are a secondary strength.</p>
+    </div>
+    <div class="services-grid">
+      {services.map((service) => (
+        <a class="service-card" href={`/${service.slug}/`} data-service={service.slug}>
+          <Media
+            src={service.heroImage}
+            alt={service.heroAlt}
+            className="card-media"
+            width={900}
+            height={675}
+          />
+          <div class="card-body">
+            <h3>{service.title}</h3>
+            {service.teluguName && <p class="telugu-name" lang="te">{service.teluguName}</p>}
+            <p>{service.summary.slice(0, 150)}</p>
+            <span class="card-price">Send a photo - get an exact quote</span>
+            <strong>Check date on WhatsApp</strong>
+            {service.imageCredit && <small class="image-credit">{service.imageCredit}</small>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section signature-section" id="work" aria-labelledby="signature-title">
+    <div class="section-heading">
+      <p class="eyebrow">Signature setups</p>
+      <h2 id="signature-title">Grand decor, ritual correctness first</h2>
+      <p>Both cities - Hyderabad and Karimnagar. Homes, lawns, halls and venue-scale functions.</p>
+    </div>
+    <div class="story-grid">
+      {workStories.map((story) => (
+        <article class="story-card">
+          <Media
+            src={story.image}
+            alt={story.alt}
+            className="story-media"
+            width={900}
+            height={675}
+          />
+          <h3>{story.title}</h3>
+          <p>{story.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section instagram-section" aria-labelledby="instagram-title">
+    <div class="section-heading">
+      <p class="eyebrow">Instagram strip</p>
+      <h2 id="instagram-title">Six real tiles from {site.instagramHandle}</h2>
+      <p>Six public Instagram tiles scraped from Samyoga. Compressed source images are candidates; replace with consented originals. Captions retain only verified details; city/venue type remains to verify.</p>
+    </div>
+    <div class="instagram-grid">
+      {instagramTiles.map((tile) => (
+        <a
+          href={tile.postUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram-tile"
+        >
+          <img src={tile.src} alt={tile.alt} width="640" height="640" loading="lazy" decoding="async" />
+          <span>{tile.caption}</span>
+        </a>
+      ))}
+    </div>
+    <a
+      class="btn btn-primary"
+      href={site.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+    >Open Instagram</a>
+  </section>
+
+  <Faq faqs={faqs} message={genericWhatsApp} title="Five questions families ask" />
+  <FinalCta message={genericWhatsApp} />
+</Layout>

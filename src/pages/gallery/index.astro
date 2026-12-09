@@ -1,0 +1,53 @@
+---
+import FinalCta from "../../components/FinalCta.astro";
+import GalleryGrid from "../../components/GalleryGrid.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { waLink } from "../../config";
+import { galleryFilters, galleryItems } from "../../data/services";
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Gallery", item: "/gallery/" },
+  ],
+};
+---
+
+<Layout
+  title="Wedding & Event Decoration Gallery - Hyderabad & Karimnagar | Samyoga Events & Decor"
+  description="Filter Samyoga traditional Telugu wedding, Haldi, Mangala Snanam, Pellikoduku, Sangeet, half-saree, birthday and home-function photos by function. Captions name function, city and venue type."
+  jsonLd={[breadcrumb]}
+>
+  <section class="page-hero compact-hero" aria-labelledby="gallery-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Gallery</p>
+      <h1 id="gallery-title">Traditional Telugu decoration, filtered by function</h1>
+      <p class="lead">
+        Real Samyoga photos are being collected. Captions name function, city and venue type; no stock photos of other decorators' work.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")} data-whatsapp data-placement="hero" data-service="gallery">
+          Check if your date is free
+        </a>
+        <a class="btn btn-secondary" href="#gallery-grid">Browse work</a>
+      </div>
+    </div>
+    <Media alt="Traditional Telugu event decoration gallery" className="hero-media" width={1200} height={900} />
+  </section>
+
+  <section class="section gallery-page-section" aria-labelledby="gallery-filters-title">
+    <h2 id="gallery-filters-title" class="sr-only">Filter photos</h2>
+    <div class="filter-chips" role="group" aria-label="Gallery filters">
+      {galleryFilters.map((filter, index) => (
+        <button type="button" data-filter={filter.value} aria-pressed={index === 0 ? "true" : "false"}>
+          {filter.label}
+        </button>
+      ))}
+    </div>
+    <GalleryGrid items={galleryItems} service="gallery" id="gallery-grid" />
+  </section>
+  <FinalCta service="gallery" />
+</Layout>

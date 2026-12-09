@@ -1,0 +1,39 @@
+---
+type Props = {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  className?: string;
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  slot?: string;
+};
+
+const {
+  src,
+  alt = "",
+  caption,
+  className = "",
+  width = 1200,
+  height = 900,
+  priority = false,
+} = Astro.props;
+---
+
+<figure class={`media ${className}`}>
+  {src ? (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={priority ? "high" : "auto"}
+    />
+  ) : (
+    <div class="photo-slot" aria-hidden="true"></div>
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

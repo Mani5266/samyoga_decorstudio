@@ -1,0 +1,74 @@
+---
+import FinalCta from "../../components/FinalCta.astro";
+import Media from "../../components/Media.astro";
+import Layout from "../../layouts/Layout.astro";
+import { site, waLink } from "../../config";
+import { workStories } from "../../data/services";
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: "Reviews", item: "/reviews/" },
+  ],
+};
+---
+
+<Layout
+  title={`Reviews & Traditional Telugu Decor Work Stories | ${site.name}`}
+  description="Samyoga Events & Decor reviews and named work stories for Hyderabad and Karimnagar traditional Telugu wedding, Haldi, Mangala Snanam, Pellikoduku, half-saree and home-function decoration."
+  jsonLd={[breadcrumb]}
+>
+  <section class="page-hero compact-hero" aria-labelledby="reviews-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Reviews</p>
+      <h1 id="reviews-title">Earned, then shown. Real reviews or named work stories.</h1>
+      <p class="lead">
+        No star ratings are hand-coded. Until Samyoga's Google Business Profile holds 5 or more real reviews, this page carries verified work stories. No star ratings, no invented praise.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")} data-whatsapp data-placement="hero" data-service="reviews">
+          Check if your date is free
+        </a>
+      </div>
+    </div>
+    <Media alt="Traditional Telugu event decoration setup for Samyoga reviews" className="hero-media" width={1200} height={900} />
+  </section>
+
+  {site.googleReviewsEnabled && site.googleReviewUrl ? (
+    <section class="section google-reviews" aria-labelledby="google-reviews-title">
+      <h2 id="google-reviews-title">Reviews on Google</h2>
+      <div data-google-reviews data-google-reviews-source={site.googleReviewUrl}></div>
+      <p><a href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google</a></p>
+    </section>
+  ) : (
+    <section class="section" aria-labelledby="review-google-title">
+      <h2 id="review-google-title">Review us on Google</h2>
+      <p>Once Samyoga's Google Business Profile is live, a Google reviews block will show real reviews from the real profile. Reviews can also be requested after every event.</p>
+      {site.googleReviewUrl ? (
+        <a class="btn btn-primary" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google</a>
+      ) : null}
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="work-stories-title">
+    <div class="section-heading">
+      <p class="eyebrow">Named work stories</p>
+      <h2 id="work-stories-title">What Samyoga setups can contain</h2>
+      <p>Verified details from Samyoga's public work. Client names, venue names, photos and testimonials are used only with permission.</p>
+    </div>
+    <div class="story-grid reviews-grid">
+      {workStories.map((story, index) => (
+        <article class="story-card review-card">
+          <Media src={story.image} alt={story.alt} className="story-media" width={900} height={675} />
+          <h3>{story.title}</h3>
+          <p>{story.body}</p>
+          <small>Work story {index + 1}</small>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <FinalCta service="reviews" />
+</Layout>

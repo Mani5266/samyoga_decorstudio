@@ -1,0 +1,185 @@
+---
+import FinalCta from "./FinalCta.astro";
+import Faq from "./Faq.astro";
+import GalleryGrid from "./GalleryGrid.astro";
+import Media from "./Media.astro";
+import Layout from "../layouts/Layout.astro";
+import { site, waLink } from "../config";
+import { galleryItems, getService, type Faq as FaqItem, type Service } from "../data/services";
+
+type Props = {
+  service: Service;
+};
+
+const { service } = Astro.props;
+const title = `${service.title} in Hyderabad & Karimnagar | ${site.name}`;
+const path = `/${service.slug}/`;
+const related = service.relatedServices
+  .map((slug: string) => getService(slug))
+  .filter((item: Service | undefined): item is Service => Boolean(item));
+const serviceGallery = galleryItems.filter(
+  (item) =>
+    item.serviceSlug === service.slug ||
+    item.filters.includes(service.galleryFilter) ||
+    (service.slug === "pellikoduku-pellikuthuru-decor" && item.filters.includes("pellikuthuru")) ||
+    (service.slug === "haldi-mangala-snanam-decor" && item.filters.includes("mangala-snanam"))
+);
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: service.faqs.map((faq: FaqItem) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${service.title} in Hyderabad and Karimnagar`,
+  serviceType: service.title,
+  description: service.metaDescription,
+  areaServed: site.cities,
+  provider: { "@type": "LocalBusiness", name: site.name, sameAs: [site.instagram] },
+};
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+    { "@type": "ListItem", position: 2, name: service.title, item: path },
+  ],
+};
+---
+
+<Layout title={title} description={service.metaDescription} jsonLd={[serviceSchema, faqSchema, breadcrumb]}>
+  <article class="service-page">
+    <section class="page-hero service-hero" aria-labelledby="service-title">
+      <div class="hero-copy">
+        <p class="eyebrow">{service.shortTitle} - Hyderabad + Karimnagar</p>
+        <h1 id="service-title">{service.h1}</h1>
+        {service.teluguName && <p class="telugu-name" lang="te">{service.teluguName}</p>}
+        <p class="lead">{service.summary}</p>
+        <div class="price-slot" aria-label="Pricing">
+          <strong>Send a photo of your venue on WhatsApp - get an exact quote.</strong>
+          <span>From-prices appear only when Samyoga confirms them. Nothing borrowed from another brand.</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-whatsapp" href={waLink(service.whatsappMessage)} data-whatsapp data-placement="hero" data-service={service.slug}>
+            Check if your date is free
+          </a>
+          <a class="btn btn-secondary" href={`/book-your-date/?event=${encodeURIComponent(service.eventType)}`} data-check-date>
+  Check My Date
+</a>
+        </div>
+      </div>
+      <Media
+        src={service.heroImage}
+        alt={service.heroAlt}
+        caption={`${service.shortTitle} - ${service.heroAlt}`}
+        className="hero-media"
+        priority
+        width={1200}
+        height={900}
+      />
+    </section>
+
+    <section class="section first-screen-proof" aria-label="Key details">
+      <p><strong>Both cities.</strong> Hyderabad and Karimnagar.</p>
+      <p><strong>Ritual correctness.</strong> Traditional Telugu function styling, not generic decor.</p>
+      <p><strong>One-tap quote.</strong> Send a photo, date, city and function on WhatsApp.</p>
+    </section>
+
+    <section class="section" id="included" aria-labelledby="included-title">
+      <div class="section-heading">
+        <p class="eyebrow">Clear scope</p>
+        <h2 id="included-title">What's included</h2>
+      </div>
+      <p class="section-intro">
+        Your quote will itemise what is included, what is not included, setup and takedown, transport, fresh vs artificial flowers and any extras. Until Samyoga confirms those details, no standard inclusion or price is claimed.
+      </p>
+      {service.possibleElements.length > 0 && (
+        <>
+          <h3>Elements that can be included</h3>
+          <ul class="check-list">
+            {service.possibleElements.map((item: string) => <li>{item}</li>)}
+          </ul>
+        </>
+      )}
+      <p class="callout">
+        <strong>Send a photo of your venue on WhatsApp - get an exact quote.</strong>
+        What changes the price: fresh vs artificial flowers, size of backdrop and venue, city and travel, guest seating, and how many functions are booked together.
+      </p>
+      <a class="btn btn-primary" href={waLink(service.whatsappMessage)} data-whatsapp data-placement="price" data-service={service.slug}>
+        Check if your date is free
+      </a>
+    </section>
+
+    <section class="section" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <p class="eyebrow">Real setups</p>
+        <h2 id="gallery-title">{service.shortTitle} photos</h2>
+      </div>
+      <GalleryGrid
+        items={serviceGallery}
+        service={service.slug}
+        id={`${service.slug}-gallery`}
+      />
+      <a class="text-link" href={`/gallery/?f=${encodeURIComponent(service.galleryFilter)}`}>
+        Open the filtered gallery
+      </a>
+    </section>
+
+    <section class="section home-hall" aria-labelledby="home-hall-title">
+      <div class="section-heading">
+        <p class="eyebrow">Home vs hall</p>
+        <h2 id="home-hall-title">Make it fit your venue</h2>
+      </div>
+      <p>{service.homeVsHall}</p>
+      <a
+        class="btn btn-primary"
+        href={waLink(service.slug === "home-function-decor" ? service.whatsappMessage : `Hi Samyoga, I need ${service.title} decor in [city]. Please share price.`)}
+        data-whatsapp
+        data-placement="gallery"
+        data-service={service.slug}
+      >Check if your date is free</a>
+    </section>
+
+    <section class="section package-pointers" aria-labelledby="package-pointers-title">
+      <div class="section-heading">
+        <p class="eyebrow">Packages</p>
+        <h2 id="package-pointers-title">Price tiers for {service.shortTitle}</h2>
+      </div>
+      <div class="three-links">
+        <a href={`/packages/#${service.slug}-intimate-home`}>Intimate Home</a>
+        <a href={`/packages/#${service.slug}-classic`}>Classic</a>
+        <a href={`/packages/#${service.slug}-grand`}>Grand</a>
+      </div>
+      <p>Until owner-approved prices and includes are supplied, packages run the quote model rather than showing borrowed numbers.</p>
+      <a href={`/packages/#${service.slug}`}>See {service.shortTitle} packages</a>
+      <div class="city-links" aria-label="City pages">
+        <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
+        <a href="/wedding-decorators-karimnagar/">Wedding decorators in Karimnagar</a>
+      </div>
+    </section>
+
+    <Faq faqs={service.faqs} message={service.whatsappMessage} service={service.slug} title={`${service.shortTitle} questions`} />
+
+    <section class="section related" aria-labelledby="related-title">
+      <div class="section-heading">
+        <p class="eyebrow">Related services</p>
+        <h2 id="related-title">Pair it with another function</h2>
+      </div>
+      <div class="related-grid">
+        {related.map((item: Service) => (
+          <a href={`/${item.slug}/`}>
+            <strong>{item.title}</strong>
+            <span>{item.summary.slice(0, 110)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <FinalCta message={service.whatsappMessage} service={service.slug} />
+  </article>
+</Layout>
