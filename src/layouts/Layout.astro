@@ -72,22 +72,33 @@ const structuredData = jsonLd.map((item: Record<string, unknown>) => JSON.string
   <body data-page={page}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class={isHome ? "site-header site-header-home" : "site-header"}>
-      {isHome ? null : (
-      <a class="brand" href="/" aria-label={`${site.name} home`}>
-        {site.logoSrc ? (
-          <span class="brand-logo-frame">
-            <img class="brand-logo" src={site.logoSrc} alt={site.logoAlt} width="112" height="68" />
-          </span>
-        ) : (
-          <>
-            <span class="brand-seal" aria-hidden="true">S</span>
-            <span class="brand-text">
-              <strong>SAMYOGA</strong>
-              {site.tagline ? <small>{site.tagline}</small> : <small>Events &amp; Decor</small>}
+      {isHome ? (
+        <a class="brand home-mobile-brand" href="/" aria-label={`${site.name} home`}>
+          {site.logoSrc ? (
+            <span class="home-mobile-logo-frame" aria-hidden="true">
+              <img src={site.logoSrc} alt="" width="30" height="30" />
             </span>
-          </>
-        )}
-      </a>
+          ) : (
+            <span class="brand-seal" aria-hidden="true">S</span>
+          )}
+          <span class="brand-text"><strong>SAMYOGA</strong></span>
+        </a>
+      ) : (
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          {site.logoSrc ? (
+            <span class="brand-logo-frame">
+              <img class="brand-logo" src={site.logoSrc} alt={site.logoAlt} width="112" height="68" />
+            </span>
+          ) : (
+            <>
+              <span class="brand-seal" aria-hidden="true">S</span>
+              <span class="brand-text">
+                <strong>SAMYOGA</strong>
+                {site.tagline ? <small>{site.tagline}</small> : <small>Events &amp; Decor</small>}
+              </span>
+            </>
+          )}
+        </a>
       )}
       <details class="mobile-menu">
         <summary aria-label="Open navigation menu">

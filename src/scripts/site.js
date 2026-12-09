@@ -16,6 +16,26 @@ function service(el) {
   return el.getAttribute("data-service") || "general";
 }
 
+function eventTypeForService(serviceName) {
+  const value = (serviceName || "").toLowerCase();
+  if (value.includes("wedding")) return "Wedding";
+  if (value.includes("mangala")) return "Mangala Snanam";
+  if (value.includes("haldi")) return "Haldi";
+  if (value.includes("pellikoduku") || value.includes("pellikuthuru")) return "Pellikoduku";
+  if (value.includes("sangeet")) return "Sangeet";
+  if (value.includes("half-saree")) return "Half-Saree";
+  if (value.includes("birthday") || value.includes("party")) return "Birthday";
+  return null;
+}
+
+function scrollToQuote() {
+  const quoteForm = document.querySelector("#quote");
+  if (!quoteForm) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  quoteForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  quoteForm.querySelector("#name")?.focus({ preventScroll: true });
+}
+
 document.addEventListener("click", (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
@@ -24,6 +44,16 @@ document.addEventListener("click", (event) => {
   if (whatsapp) {
     track("whatsapp_click", { placement: placement(whatsapp), service: service(whatsapp) });
     if (whatsapp.hasAttribute("data-lead-magnet")) track("lead_magnet", { page: window.location.pathname });
+
+    event.preventDefault();
+    if (document.querySelector("#quote")) {
+      scrollToQuote();
+    } else {
+      const url = new URL("/book-your-date/", window.location.origin);
+      const eventType = eventTypeForService(service(whatsapp));
+      if (eventType) url.searchParams.set("event", eventType);
+      window.location.assign(url.toString());
+    }
   }
 
   const call = target.closest("a[data-call], a[href^='tel:']");
@@ -75,7 +105,11 @@ function validateForm(form) {
   }
 
   if (eventDate && !eventDate.value && !(notFixed && notFixed.checked)) {
-    eventDate.value = "";
+    valid = false;
+    setError("event_date", "Please choose your event date or select not fixed yet.");
+    if (formError) formError.textContent = formError.textContent || "Please choose your event date or select not fixed yet.";
+  } else {
+    setError("event_date", "");
   }
 
   return valid;
@@ -124,6 +158,14 @@ if (quoteForm) {
       (input) => input.value.toLowerCase() === eventParam.toLowerCase()
     );
     if (matching) matching.checked = true;
+  }
+
+  const cityParam = params.get("city");
+  if (cityParam) {
+    const matchingCity = Array.from(quoteForm.querySelectorAll('input[name="city"]')).find(
+      (input) => input.value.toLowerCase() === cityParam.toLowerCase()
+    );
+    if (matchingCity) matchingCity.checked = true;
   }
 
   quoteForm.addEventListener("submit", (event) => {
