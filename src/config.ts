@@ -5,7 +5,7 @@ export const site = {
   instagram: "https://www.instagram.com/samyoga_decorstudio/",
   instagramHandle: "@samyoga_decorstudio",
   cities: ["Hyderabad", "Karimnagar"],
-  whatsappNumber: "",
+  whatsappNumber: "917702743750",
   phoneNumber: "",
   siteUrl: "",
   logoSrc: "/images/logo-white.webp",
