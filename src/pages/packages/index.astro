@@ -16,7 +16,7 @@ const tiers = [
   {
     slug: "classic",
     name: "Classic",
-    audience: "The standard hall / lawn setup - expected most-booked only when Samyoga confirms it",
+    audience: "A complete traditional setup for function halls and outdoor lawns",
     description: "A complete traditional setup for the standard hall or lawn scale. No borrowed marketplace numbers.",
   },
   {
@@ -43,7 +43,7 @@ const faqs = [
   {
     question: "How much does decor cost?",
     answer:
-      "No number is displayed until Samyoga supplies owner-approved from-prices per function, Home vs Hall, and fresh vs artificial flowers. Send a photo of your venue on WhatsApp - get an exact quote.",
+      "Share a photo of your room or venue on WhatsApp for a transparent, itemized quote covering florals, backdrop, setup, and takedown. Final scope depends on your function, scale, venue, fresh vs artificial flowers, travel, seating, and other functions booked together.",
   },
   {
     question: "What is included - setup, takedown, transport?",
@@ -53,17 +53,17 @@ const faqs = [
   {
     question: "Fresh or artificial flowers?",
     answer:
-      "State what the price assumes and what changes it. Fresh vs artificial flowers is confirmed for each function and tier.",
+      "Fresh vs artificial flowers is confirmed for each function and tier, along with what your quote includes and what would add cost.",
   },
   {
     question: "Does booking multiple functions together change the price?",
     answer:
-      "Samyoga will confirm any combined-function adjustment. Nothing is claimed here without owner-approved terms.",
+      "Samyoga will confirm any combined-function adjustment when you share which functions share a venue and schedule.",
   },
   {
     question: "How early should I book in wedding season?",
     answer:
-      "Ask Samyoga for honest guidance from real capacity, especially for muhurtham-season dates. No invented scarcity or countdowns.",
+      "Ask Samyoga for honest guidance from real capacity, especially for muhurtham-season dates.",
   },
 ];
 
@@ -89,15 +89,15 @@ const breadcrumb = {
 
 <Layout
   title={`Packages and Pricing - Traditional Telugu Decor | ${site.name}`}
-  description="Intimate Home, Classic and Grand packages for Samyoga traditional Telugu wedding and home-function decor in Hyderabad and Karimnagar. Owner-approved from-prices or an exact WhatsApp quote."
+  description="Intimate Home, Classic and Grand packages for Samyoga traditional Telugu wedding and home-function decor in Hyderabad and Karimnagar. Send a photo for an exact WhatsApp quote."
   jsonLd={[faqSchema, breadcrumb]}
 >
   <section class="page-hero compact-hero" aria-labelledby="packages-title">
     <div class="hero-copy">
       <p class="eyebrow">Packages and Pricing</p>
-      <h1 id="packages-title">Clear tiers. Honest from-prices. No invented numbers.</h1>
+      <h1 id="packages-title">Clear tiers. Transparent scope. Custom quotes.</h1>
       <p class="lead">
-        Three tiers per function - Intimate Home, Classic, Grand. Until Samyoga supplies approved Home vs Hall prices, itemised includes, fresh vs artificial flowers and travel terms, packages run the quote model.
+        Three tiers per function - Intimate Home, Classic, Grand. Share a photo of your venue on WhatsApp for a transparent, itemised quote covering florals, backdrop, setup, takedown, transport, and extras.
       </p>
       <div class="hero-actions">
         <a
@@ -110,17 +110,23 @@ const breadcrumb = {
         <a class="btn btn-secondary" href="#packages-by-function">See tiers</a>
       </div>
     </div>
-    <Media alt="Traditional Telugu decoration setup for package enquiry" className="hero-media" width={1200} height={900} />
+    <Media
+      src="/images/services/wedding-mandap.webp"
+      alt="Traditional Telugu decoration setup for package enquiry"
+      className="hero-media"
+      width={1200}
+      height={900}
+    />
   </section>
 
   <section class="section quote-model" aria-labelledby="quote-model-title">
     <h2 id="quote-model-title">Send a photo of your venue on WhatsApp - get an exact quote.</h2>
-    <p>No competitor's number may be displayed as Samyoga's price. Blank cells mean Samyoga does not claim that combination or price yet.</p>
+    <p>Samyoga provides transparent, itemised quotes for combinations it serves. Choose a tier and share your venue, function, date, and preferences on WhatsApp.</p>
   </section>
 
   <section class="section" id="packages-by-function" aria-labelledby="functions-title">
     <div class="section-heading">
-      <p class="eyebrow">One row per function</p>
+      <p class="eyebrow">By ceremony</p>
       <h2 id="functions-title">Packages by function</h2>
     </div>
     <span id="intimate-home"></span>
@@ -136,7 +142,7 @@ const breadcrumb = {
           </div>
           <a href={`/${service.slug}/`}>See {service.shortTitle} details</a>
         </div>
-        <Media alt={service.heroAlt} className="function-media" width={1200} height={900} />
+        <Media src={service.heroImage} alt={service.heroAlt} className="function-media" width={1200} height={900} />
         <div class="price-tier-grid">
           {tiers.map((tier) => {
             const message = `Hi Samyoga, I am interested in the ${tier.name} package for ${service.title} in [city] on [date]. Please confirm what is included.`;
@@ -152,7 +158,7 @@ const breadcrumb = {
                 </div>
                 <section aria-label={`${tier.name} includes`}>
                   <h4>Itemised includes</h4>
-                  <p>Owner-approved inclusions are pending; your quote will list what is included, what is not included, setup, takedown, transport, fresh vs artificial flowers and extras.</p>
+                  <p>Your quote will list what is included, what is not included, setup, takedown, transport, fresh vs artificial flowers, and extras.</p>
                 </section>
                 <a
                   class="btn btn-primary"
@@ -178,7 +184,7 @@ const breadcrumb = {
 
   <section class="section what-moves-price" aria-labelledby="moves-price-title">
     <div class="section-heading">
-      <p class="eyebrow">Printed beside every table</p>
+      <p class="eyebrow">Pricing guide</p>
       <h2 id="moves-price-title">What changes the price</h2>
     </div>
     <ul class="check-list two-column">

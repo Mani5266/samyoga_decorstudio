@@ -25,14 +25,21 @@ function eventTypeForService(serviceName) {
   if (value.includes("sangeet")) return "Sangeet";
   if (value.includes("half-saree")) return "Half-Saree";
   if (value.includes("birthday") || value.includes("party")) return "Birthday";
+  if (value.includes("home-function")) return "Other";
   return null;
 }
 
-function scrollToQuote() {
+function sourceSetup(el) {
+  return el.getAttribute("data-source-setup") || "";
+}
+
+function scrollToQuote(setup = "") {
   const quoteForm = document.querySelector("#quote");
   if (!quoteForm) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   quoteForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  const venue = quoteForm.querySelector("#venue");
+  if (setup && venue && !venue.value) venue.value = `Inspired by ${setup}`;
   quoteForm.querySelector("#name")?.focus({ preventScroll: true });
 }
 
@@ -46,15 +53,21 @@ document.addEventListener("click", (event) => {
     if (whatsapp.hasAttribute("data-lead-magnet")) track("lead_magnet", { page: window.location.pathname });
 
     event.preventDefault();
+    const setup = sourceSetup(whatsapp);
     if (document.querySelector("#quote")) {
-      scrollToQuote();
+      scrollToQuote(setup);
     } else {
       const url = new URL("/book-your-date/", window.location.origin);
       const eventType = eventTypeForService(service(whatsapp));
       if (eventType) url.searchParams.set("event", eventType);
+      if (setup) url.searchParams.set("setup", setup);
       window.location.assign(url.toString());
     }
   }
+
+  document.querySelectorAll("details.services-dropdown").forEach((details) => {
+    if (details.open && !details.contains(target)) details.open = false;
+  });
 
   const call = target.closest("a[data-call], a[href^='tel:']");
   if (call) track("call_click", { placement: placement(call), page: window.location.pathname });
@@ -124,6 +137,7 @@ function formatDate(value) {
 
 function buildWhatsAppMessage(form) {
   const name = form.querySelector("#name").value.trim();
+  const whatsapp = form.querySelector("#whatsapp_number").value.trim();
   const eventType = selectedValue(form, "event_type") || "event";
   const city = selectedValue(form, "city") || "[city/venue]";
   const venue = form.querySelector("#venue")?.value.trim() || "";
@@ -131,7 +145,7 @@ function buildWhatsAppMessage(form) {
   const notFixed = form.querySelector("#not_fixed_yet");
   const date = notFixed?.checked || !eventDateInput?.value ? "not fixed yet" : formatDate(eventDateInput.value);
   const cityVenue = venue ? `${city} - ${venue}` : city;
-  return `Hi Samyoga, I am ${name}. I need ${eventType} decor in ${cityVenue} on ${date}. Please share price.`;
+  return `Hi Samyoga, I am ${name}. My WhatsApp number is ${whatsapp}. I need ${eventType} decor in ${cityVenue} on ${date}. Please share price. I can send a photo of my venue or room in this chat.`;
 }
 
 function waUrl(message) {
@@ -158,6 +172,12 @@ if (quoteForm) {
       (input) => input.value.toLowerCase() === eventParam.toLowerCase()
     );
     if (matching) matching.checked = true;
+  }
+
+  const setupParam = params.get("setup");
+  if (setupParam) {
+    const venue = quoteForm.querySelector("#venue");
+    if (venue && !venue.value) venue.value = `Inspired by ${setupParam}`;
   }
 
   const cityParam = params.get("city");
@@ -202,6 +222,10 @@ function applyGalleryFilter(filter, updateUrl = true) {
     tile.hidden = cta ? active !== "all" : !matches;
   });
 
+  const hasVisiblePhoto = Array.from(document.querySelectorAll("[data-gallery-tile]:not(.gallery-cta)")).some((tile) => !tile.hidden);
+  const filterEmpty = document.querySelector(".filter-empty");
+  if (filterEmpty) filterEmpty.hidden = active === "all" || hasVisiblePhoto;
+
   if (updateUrl) {
     const url = new URL(window.location.href);
     if (active === "all") url.searchParams.delete("f");
@@ -235,6 +259,7 @@ if (lightbox) {
       caption.textContent = button.getAttribute("data-lightbox-caption") || "";
       whatsapp.href = button.getAttribute("data-lightbox-wa") || waUrl("Hi Samyoga, I want decor for my event. Please share details and price.");
       whatsapp.setAttribute("data-service", button.getAttribute("data-service") || "gallery");
+      whatsapp.setAttribute("data-source-setup", button.getAttribute("data-source-setup") || "");
       lightbox.showModal();
     });
   });

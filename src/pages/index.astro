@@ -10,7 +10,7 @@ const faqs: FaqItem[] = [
   {
     question: "How much does decor cost?",
     answer:
-      "Send a photo of your venue or room, function, city and date for an exact quote. From-prices appear only when Samyoga supplies approved numbers. What can move the price: fresh vs artificial flowers, size of backdrop and venue, city and travel, guest seating, and how many functions are booked together.",
+      "Share a photo of your room or venue on WhatsApp for a transparent, itemized quote covering florals, backdrop, setup, and takedown. What can move the price: fresh vs artificial flowers, size of backdrop and venue, city and travel, guest seating, and how many functions are booked together.",
   },
   {
     question: "Do you do functions at home?",
@@ -59,37 +59,37 @@ const instagramTiles = [
   {
     src: "/images/instagram-scraped/haldi-mangala-snanam-kalamkari-backdrop.webp",
     alt: "Kalamkari backdrop, soft colours and floral details from Samyoga Instagram",
-    caption: "Haldi or Mangala Snanam - Kalamkari backdrop, soft colours and floral details. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Haldi or Mangala Snanam - Kalamkari backdrop, soft colours and floral details.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdwN3K0Oi26/",
   },
   {
     src: "/images/instagram-scraped/mangala-snanam-marigold-welcome.webp",
     alt: "Mangala Snanam welcome styling with florals and marigold strings from Samyoga Instagram",
-    caption: "Mangala Snanam - fresh florals, marigold strings and traditional welcome. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Mangala Snanam - fresh florals, marigold strings and traditional welcome.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdwNOoqOLnu/",
   },
   {
     src: "/images/instagram-scraped/pellikoduku-marigold-brass.webp",
     alt: "Pellikoduku setup with marigold and brass accents from Samyoga Instagram",
-    caption: "Pellikoduku - marigold and brass accents. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Pellikoduku - marigold and brass accents.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdMKnAzu6gY/",
   },
   {
     src: "/images/instagram-scraped/pellikoduku-backdrop.webp",
     alt: "Pellikoduku backdrop from Samyoga Instagram",
-    caption: "Pellikoduku backdrop. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Pellikoduku backdrop.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DdMLSPkum6W/",
   },
   {
     src: "/images/instagram-scraped/sangeet-neon-arches.webp",
     alt: "Sangeet clean geometric neon arches, red floral accents and printed aisle from Samyoga Instagram",
-    caption: "Sangeet - clean geometric neon arches, red floral accents and printed aisle. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Sangeet - clean geometric neon arches, red floral accents and printed aisle.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DciMeUJxeaS/",
   },
   {
     src: "/images/instagram-scraped/sangeet-starry-entrance.webp",
     alt: "Sangeet starry entrance and simple styling from Samyoga Instagram",
-    caption: "Sangeet - starry entrance and simple styling. Source: Samyoga Instagram; city/venue type to verify.",
+    caption: "Sangeet - starry entrance and simple styling.",
     postUrl: "https://www.instagram.com/samyoga_decorstudio/p/DciLPVtRabt/",
   },
 ];
@@ -143,7 +143,7 @@ const instagramTiles = [
 
   <section class="trust-bar" aria-label="Trusted details">
     <span>Hyderabad + Karimnagar</span>
-    <span>7 traditional-family functions</span>
+    <span>Weddings &amp; family functions</span>
     <span>Wedding - Haldi - Pellikoduku</span>
     <span>Mangala Snanam - Pellikuthuru - Half-Saree</span>
     <span>Sangeet - Birthdays - Home Functions</span>
@@ -154,7 +154,7 @@ const instagramTiles = [
     <div class="section-heading">
       <p class="eyebrow">Services</p>
       <h2 id="services-title">What Samyoga decorates</h2>
-      <p>Traditional, maroon-led, brass and banana-leaf styling is the brand's verified signature. Modern Sangeet and birthdays are a secondary strength.</p>
+      <p>From ritual-rich traditional Telugu ceremonies with brass deepams and banana leaves to modern Sangeet stages and themed birthdays.</p>
     </div>
     <div class="services-grid">
       {services.map((service) => (
@@ -169,7 +169,7 @@ const instagramTiles = [
           <div class="card-body">
             <h3>{service.title}</h3>
             {service.teluguName && <p class="telugu-name" lang="te">{service.teluguName}</p>}
-            <p>{service.summary.slice(0, 150)}</p>
+            <p>{service.summary}</p>
             <span class="card-price">Send a photo - get an exact quote</span>
             <strong>Check date on WhatsApp</strong>
             {service.imageCredit && <small class="image-credit">{service.imageCredit}</small>}
@@ -204,9 +204,9 @@ const instagramTiles = [
 
   <section class="section instagram-section" aria-labelledby="instagram-title">
     <div class="section-heading">
-      <p class="eyebrow">Instagram strip</p>
-      <h2 id="instagram-title">Six real tiles from {site.instagramHandle}</h2>
-      <p>Six public Instagram tiles scraped from Samyoga. Compressed source images are candidates; replace with consented originals. Captions retain only verified details; city/venue type remains to verify.</p>
+      <p class="eyebrow">Recent setups</p>
+      <h2 id="instagram-title">From our Instagram {site.instagramHandle}</h2>
+      <p>Explore traditional and contemporary setups from Samyoga Events &amp; Decor. Follow us for weekly behind-the-scenes work.</p>
     </div>
     <div class="instagram-grid">
       {instagramTiles.map((tile) => (

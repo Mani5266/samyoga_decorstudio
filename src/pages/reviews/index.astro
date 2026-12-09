@@ -23,9 +23,9 @@ const breadcrumb = {
   <section class="page-hero compact-hero" aria-labelledby="reviews-title">
     <div class="hero-copy">
       <p class="eyebrow">Reviews</p>
-      <h1 id="reviews-title">Earned, then shown. Real reviews or named work stories.</h1>
+      <h1 id="reviews-title">Real reviews and named work stories.</h1>
       <p class="lead">
-        No star ratings are hand-coded. Until Samyoga's Google Business Profile holds 5 or more real reviews, this page carries verified work stories. No star ratings, no invented praise.
+        Real Google reviews appear once Samyoga's Business Profile has them, alongside named work stories shared with permission. Verified work details are shown while reviews are being collected.
       </p>
       <div class="hero-actions">
         <a class="btn btn-whatsapp" href={waLink("Hi Samyoga, I want decor for my event. Please share details and price.")} data-whatsapp data-placement="hero" data-service="reviews">
@@ -33,7 +33,13 @@ const breadcrumb = {
         </a>
       </div>
     </div>
-    <Media alt="Traditional Telugu event decoration setup for Samyoga reviews" className="hero-media" width={1200} height={900} />
+    <Media
+      src="/images/instagram-scraped/haldi-mangala-snanam-kalamkari-backdrop.webp"
+      alt="Traditional Telugu event decoration setup for Samyoga reviews"
+      className="hero-media"
+      width={1200}
+      height={900}
+    />
   </section>
 
   {site.googleReviewsEnabled && site.googleReviewUrl ? (
@@ -45,7 +51,7 @@ const breadcrumb = {
   ) : (
     <section class="section" aria-labelledby="review-google-title">
       <h2 id="review-google-title">Review us on Google</h2>
-      <p>Once Samyoga's Google Business Profile is live, a Google reviews block will show real reviews from the real profile. Reviews can also be requested after every event.</p>
+      <p>Real client testimonials and an active Google Review button will appear here once Samyoga's Google Business Profile is live. Reviews can be requested after every event.</p>
       {site.googleReviewUrl ? (
         <a class="btn btn-primary" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google</a>
       ) : null}
@@ -56,7 +62,7 @@ const breadcrumb = {
     <div class="section-heading">
       <p class="eyebrow">Named work stories</p>
       <h2 id="work-stories-title">What Samyoga setups can contain</h2>
-      <p>Verified details from Samyoga's public work. Client names, venue names, photos and testimonials are used only with permission.</p>
+      <p>Work details from Samyoga. Client names, venue names, photos, and testimonials are shared only with permission.</p>
     </div>
     <div class="story-grid reviews-grid">
       {workStories.map((story, index) => (

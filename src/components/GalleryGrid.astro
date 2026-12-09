@@ -11,7 +11,7 @@ type Props = {
 const { items, service = "gallery", id = "gallery-grid" } = Astro.props;
 
 function galleryMessage(item: GalleryItem) {
-  return `Hi Samyoga, I liked this setup on your website: ${item.functionName}, ${item.city}. I want something like this - please share price.`;
+  return `Hi Samyoga, I liked this setup on your website: ${item.functionName}, ${item.city || "[city]"}. I want something like this - please share price.`;
 }
 ---
 
@@ -33,6 +33,7 @@ function galleryMessage(item: GalleryItem) {
             data-lightbox-caption={item.caption}
             data-lightbox-wa={waLink(galleryMessage(item))}
             data-service={service}
+            data-source-setup={item.caption}
           >
             <img
               src={item.src}
@@ -48,7 +49,7 @@ function galleryMessage(item: GalleryItem) {
         )}
         <figcaption>
           <span>{item.caption}</span>
-          <small>{item.functionName} - {item.city} - {item.venueType}</small>
+          <small>{[item.functionName, item.city, item.venueType].filter(Boolean).join(" - ")}</small>
         </figcaption>
         <a
           class="tile-wa"
@@ -56,6 +57,7 @@ function galleryMessage(item: GalleryItem) {
           data-whatsapp
           data-placement="gallery"
           data-service={service}
+          data-source-setup={item.caption}
         >I want something like this</a>
       </article>
       {(index + 1) % 6 === 0 && (
@@ -71,6 +73,7 @@ function galleryMessage(item: GalleryItem) {
       )}
     </>
   ))}
+  <p class="filter-empty" hidden>No verified photo for this filter yet. Browse All or send Samyoga a reference on WhatsApp.</p>
 </div>
 <section class="gallery-after-cta" aria-label="Gallery enquiry">
   <a

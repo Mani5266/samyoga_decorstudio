@@ -17,13 +17,15 @@ const path = `/${service.slug}/`;
 const related = service.relatedServices
   .map((slug: string) => getService(slug))
   .filter((item: Service | undefined): item is Service => Boolean(item));
-const serviceGallery = galleryItems.filter(
+const matchingGallery = galleryItems.filter(
   (item) =>
     item.serviceSlug === service.slug ||
     item.filters.includes(service.galleryFilter) ||
     (service.slug === "pellikoduku-pellikuthuru-decor" && item.filters.includes("pellikuthuru")) ||
     (service.slug === "haldi-mangala-snanam-decor" && item.filters.includes("mangala-snanam"))
 );
+const serviceGallery = matchingGallery.length > 0 ? matchingGallery : galleryItems;
+const hasMatchingGallery = matchingGallery.length > 0;
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -62,7 +64,7 @@ const breadcrumb = {
         <p class="lead">{service.summary}</p>
         <div class="price-slot" aria-label="Pricing">
           <strong>Send a photo of your venue on WhatsApp - get an exact quote.</strong>
-          <span>From-prices appear only when Samyoga confirms them. Nothing borrowed from another brand.</span>
+          <span>Send a photo of your room or venue on WhatsApp for a transparent, itemised quote covering florals, backdrop, setup, and takedown.</span>
         </div>
         <div class="hero-actions">
           <a class="btn btn-whatsapp" href={waLink(service.whatsappMessage)} data-whatsapp data-placement="hero" data-service={service.slug}>
@@ -96,7 +98,7 @@ const breadcrumb = {
         <h2 id="included-title">What's included</h2>
       </div>
       <p class="section-intro">
-        Your quote will itemise what is included, what is not included, setup and takedown, transport, fresh vs artificial flowers and any extras. Until Samyoga confirms those details, no standard inclusion or price is claimed.
+        Share a photo of your venue or room on WhatsApp for a transparent, itemised quote. Samyoga will confirm what is included, what is not included, setup, takedown, transport, fresh vs artificial flowers, and any extras.
       </p>
       {service.possibleElements.length > 0 && (
         <>
@@ -118,7 +120,7 @@ const breadcrumb = {
     <section class="section" aria-labelledby="gallery-title">
       <div class="section-heading">
         <p class="eyebrow">Real setups</p>
-        <h2 id="gallery-title">{service.shortTitle} photos</h2>
+        <h2 id="gallery-title">{hasMatchingGallery ? `${service.shortTitle} photos` : "Related setups"}</h2>
       </div>
       <GalleryGrid
         items={serviceGallery}
@@ -155,7 +157,7 @@ const breadcrumb = {
         <a href={`/packages/#${service.slug}-classic`}>Classic</a>
         <a href={`/packages/#${service.slug}-grand`}>Grand</a>
       </div>
-      <p>Until owner-approved prices and includes are supplied, packages run the quote model rather than showing borrowed numbers.</p>
+      <p>Send a photo of your venue on WhatsApp for a transparent, itemised quote for your chosen tier.</p>
       <a href={`/packages/#${service.slug}`}>See {service.shortTitle} packages</a>
       <div class="city-links" aria-label="City pages">
         <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
@@ -174,7 +176,7 @@ const breadcrumb = {
         {related.map((item: Service) => (
           <a href={`/${item.slug}/`}>
             <strong>{item.title}</strong>
-            <span>{item.summary.slice(0, 110)}</span>
+            <span>{item.summary}</span>
           </a>
         ))}
       </div>

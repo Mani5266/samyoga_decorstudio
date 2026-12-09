@@ -59,7 +59,8 @@ const breadcrumb = {
     { "@type": "ListItem", position: 2, name: "Wedding decorators in Karimnagar", item: "/wedding-decorators-karimnagar/" },
   ],
 };
-const cityItems = galleryItems.filter((item) => item.city === city);
+const matchingCityItems = galleryItems.filter((item) => item.city === city);
+const cityItems = matchingCityItems.length > 0 ? matchingCityItems : galleryItems;
 const message = `Hi Samyoga, I need decor in Karimnagar on [date]. Please share packages.`;
 ---
 
@@ -83,20 +84,26 @@ const message = `Hi Samyoga, I need decor in Karimnagar on [date]. Please share 
         <a class="btn btn-secondary" href="/home-function-decor/">Send a photo of your room</a>
       </div>
     </div>
-    <Media alt="Karimnagar home or hall traditional family-function decoration" className="hero-media" width={1200} height={900} />
+    <Media
+      src="/images/instagram-scraped/pellikoduku-marigold-brass.webp"
+      alt="Karimnagar home or hall traditional family-function decoration"
+      className="hero-media"
+      width={1200}
+      height={900}
+    />
   </section>
 
   <section class="section" aria-labelledby="karimnagar-home-title">
     <div class="section-heading">
       <p class="eyebrow">Karimnagar home functions</p>
-      <h2 id="karimnagar-home-title">Genuinely local, not Hyderabad with the city name swapped</h2>
+      <h2 id="karimnagar-home-title">Home &amp; hall decor tailored for Karimnagar families</h2>
     </div>
     <div class="two-column-prose">
       <p>
         Karimnagar families often need intimate home-function styling rather than venue-scale production. Check room access, available space, floor type, electrical points, lighting, seating, parking, cleanup, muhurtham timing and whether outdoor decoration is permitted.
       </p>
       <p>
-        Verified Samyoga work includes Pellikoduku at home with a Telugu name board, tall brass deepam stands, marigold, mridangam, banana stem, mango leaves, coconut and flower baskets. Named work stories are separated from claims that every event includes every element.
+        Verified Samyoga work includes Pellikoduku at home with a Telugu name board, tall brass deepam stands, marigold, mridangam, banana stem, mango leaves, coconut and flower baskets. Every setup is customised to your family's rituals, room dimensions, and venue.
       </p>
     </div>
   </section>
@@ -107,7 +114,7 @@ const message = `Hi Samyoga, I need decor in Karimnagar on [date]. Please share 
       <ul class="check-list two-column">{site.karimnagarAreas.map((area) => <li>{area}</li>)}</ul>
     ) : null}
     <p>
-      Karimnagar hall, lawn and home examples are shown only when Samyoga supplies real photos and confirms venue names or permission. Setup stories are not invented.
+      Share Karimnagar hall, lawn, home, or venue details on WhatsApp. Real setup stories and named venues are shared when Samyoga confirms permission.
     </p>
   </section>
 
@@ -123,7 +130,7 @@ const message = `Hi Samyoga, I need decor in Karimnagar on [date]. Please share 
   <section class="section" aria-labelledby="karimnagar-gallery-title">
     <div class="section-heading">
       <p class="eyebrow">Karimnagar photos</p>
-      <h2 id="karimnagar-gallery-title">Karimnagar setups</h2>
+      <h2 id="karimnagar-gallery-title">{matchingCityItems.length > 0 ? "Karimnagar setups" : "Related setups"}</h2>
     </div>
     <GalleryGrid items={cityItems} service="wedding-decorators-karimnagar" id="karimnagar-gallery" />
   </section>

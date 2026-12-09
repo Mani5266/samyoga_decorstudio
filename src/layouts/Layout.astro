@@ -159,16 +159,22 @@ const structuredData = jsonLd.map((item: Record<string, unknown>) => JSON.string
           <p>{site.positioning}</p>
           <p>Based for both cities - decorating homes and halls across Hyderabad and Karimnagar.</p>
         </div>
-        <nav aria-label="Services">
+        <nav class="footer-group" aria-label="Services">
           <h2>Services</h2>
           {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
-        <nav aria-label="Cities and company">
-          <h2>Cities</h2>
-          <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
-          <a href="/wedding-decorators-karimnagar/">Wedding decorators in Karimnagar</a>
+        <nav class="footer-group" aria-label="Explore and cities">
+          <h2>Explore</h2>
+          <a href="/">Home</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/packages/">Packages</a>
+          <a href="/reviews/">Reviews</a>
           <a href="/about/">About</a>
           <a href="/book-your-date/">Book Your Date</a>
+          <a href="/wedding-decorators-hyderabad/">Wedding decorators in Hyderabad</a>
+          <a href="/wedding-decorators-karimnagar/">Wedding decorators in Karimnagar</a>
+        </nav>
+        <nav class="footer-group" aria-label="Connect">
           <h2>Connect</h2>
           <a
             href={site.instagram}
@@ -183,7 +189,7 @@ const structuredData = jsonLd.map((item: Record<string, unknown>) => JSON.string
           >WhatsApp</a>
           {phoneHref && <a href={phoneHref} data-call data-placement="footer">Call</a>}
         </nav>
-        <div>
+        <div class="footer-group footer-contact">
           <h2>Service areas</h2>
           <p>Hyderabad<br />Karimnagar</p>
           <a class="btn btn-primary footer-button" href="/book-your-date/">Check if your date is free</a>

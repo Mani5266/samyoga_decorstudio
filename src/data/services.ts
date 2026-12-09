@@ -279,7 +279,7 @@ export const services: Service[] = [
     eventType: "Birthday",
     h1: "Birthday & Party Decor in Hyderabad & Karimnagar",
     summary:
-      "Smaller-ticket celebrations with grand touches - balloons, florals, backdrops, name boards, lighting and themed styling for birthdays, first birthdays, anniversaries and parties. Modern birthdays are a real Samyoga strength.",
+      "From first birthdays and milestone parties to anniversaries - custom balloon styling, florals, lighting, personalised backdrops, and themed accents.",
     metaDescription:
       "Birthday and party decoration in Hyderabad and Karimnagar. Balloons, florals, backdrops, name boards, lighting and personalised celebration styling.",
     heroAlt: "Birthday or party setup with florals, lighting and celebratory accents",
@@ -404,78 +404,112 @@ export type GalleryItem = {
   serviceSlug?: string;
 };
 
-const generatedGallery: GalleryItem[] = services.flatMap((service) =>
-  [
-    { city: "Hyderabad", venueType: "home" },
-    { city: "Karimnagar", venueType: "hall" },
-  ].map(({ city, venueType }, index) => {
-    const filter = service.galleryFilter;
-    const aliases =
-      filter === "pellikoduku"
-        ? [filter, "pellikuthuru"]
-        : filter === "haldi"
-          ? [filter, "mangala-snanam"]
-          : [filter];
-    return {
-      id: `${service.slug}-${city.toLowerCase()}-${venueType}`,
-      functionName: service.shortTitle,
-      filters: [...aliases, service.slug],
-      city,
-      venueType,
-      caption: `${service.shortTitle} at a ${venueType} in ${city}`,
-      alt: `${service.shortTitle} decoration in ${city}`,
-      filename: `${service.slug}-${city.toLowerCase()}-${venueType}.webp`,
-      serviceSlug: service.slug,
-        src: undefined,
-      };
-    })
-);
-
 export const galleryItems: GalleryItem[] = [
-  ...generatedGallery,
   {
-    id: "kalamkari-wedding-backdrop-hyderabad",
-    functionName: "Wedding",
-    filters: ["wedding", "wedding-decor"],
-    city: "Hyderabad",
-    venueType: "hall",
-    caption: "Wedding at a hall in Hyderabad - Kalamkari-inspired backdrop",
-    alt: "Kalamkari-inspired wedding backdrop with Tree-of-Life panel and red florals in Hyderabad",
-    filename: "kalamkari-wedding-backdrop-hyderabad.webp",
-    serviceSlug: "wedding-decor",
-  },
-  {
-    id: "mangala-snanam-karimnagar-home",
-    functionName: "Mangala Snanam",
-    filters: ["mangala-snanam", "haldi", "haldi-mangala-snanam-decor"],
-    city: "Karimnagar",
-    venueType: "home",
-    caption: "Mangala Snanam at a home in Karimnagar",
-    alt: "Mangala Snanam setup with marigold and welcome-board details in Karimnagar",
-    filename: "mangala-snanam-karimnagar-brass-urlis.webp",
+    id: "haldi-mangala-snanam-kalamkari-backdrop",
+    functionName: "Haldi or Mangala Snanam",
+    filters: ["haldi", "mangala-snanam", "haldi-mangala-snanam-decor"],
+    city: "",
+    venueType: "",
+    caption: "Haldi or Mangala Snanam - Kalamkari backdrop with soft colours and floral details",
+    alt: "Kalamkari backdrop with soft colours and floral details",
+    filename: "haldi-mangala-snanam-kalamkari-backdrop.webp",
+    src: "/images/instagram-scraped/haldi-mangala-snanam-kalamkari-backdrop.webp",
     serviceSlug: "haldi-mangala-snanam-decor",
   },
   {
-    id: "pellikoduku-decor-karimnagar-brass-deepam",
+    id: "mangala-snanam-marigold-welcome",
+    functionName: "Mangala Snanam",
+    filters: ["mangala-snanam", "haldi", "haldi-mangala-snanam-decor"],
+    city: "",
+    venueType: "",
+    caption: "Mangala Snanam - fresh florals, marigold strings and traditional welcome",
+    alt: "Mangala Snanam welcome styling with florals and marigold strings",
+    filename: "mangala-snanam-marigold-welcome.webp",
+    src: "/images/instagram-scraped/mangala-snanam-marigold-welcome.webp",
+    serviceSlug: "haldi-mangala-snanam-decor",
+  },
+  {
+    id: "pellikoduku-marigold-brass",
     functionName: "Pellikoduku",
     filters: ["pellikoduku", "pellikuthuru", "pellikoduku-pellikuthuru-decor"],
-    city: "Karimnagar",
-    venueType: "home",
-    caption: "Pellikoduku at a home in Karimnagar",
-    alt: "Pellikoduku backdrop with brass deepam stands and marigold, at a home in Karimnagar",
-    filename: "pellikoduku-decor-karimnagar-brass-deepam.webp",
+    city: "",
+    venueType: "",
+    caption: "Pellikoduku - marigold and brass accents",
+    alt: "Pellikoduku setup with marigold and brass accents",
+    filename: "pellikoduku-marigold-brass.webp",
+    src: "/images/instagram-scraped/pellikoduku-marigold-brass.webp",
     serviceSlug: "pellikoduku-pellikuthuru-decor",
   },
   {
-    id: "haldi-decoration-hyderabad-marigold",
-    functionName: "Haldi",
-    filters: ["haldi", "haldi-mangala-snanam-decor"],
-    city: "Hyderabad",
-    venueType: "lawn",
-    caption: "Haldi at a lawn in Hyderabad",
-    alt: "Haldi setup with marigold backdrop and brass urlis on a lawn in Hyderabad",
-    filename: "haldi-decoration-hyderabad-marigold-backdrop.webp",
-    serviceSlug: "haldi-mangala-snanam-decor",
+    id: "pellikoduku-backdrop",
+    functionName: "Pellikoduku / Pellikuthuru",
+    filters: ["pellikoduku", "pellikuthuru", "pellikoduku-pellikuthuru-decor"],
+    city: "",
+    venueType: "",
+    caption: "Pellikoduku backdrop",
+    alt: "Pellikoduku backdrop",
+    filename: "pellikoduku-backdrop.webp",
+    src: "/images/instagram-scraped/pellikoduku-backdrop.webp",
+    serviceSlug: "pellikoduku-pellikuthuru-decor",
+  },
+  {
+    id: "traditional-kalamkari-floral-details",
+    functionName: "Traditional Kalamkari",
+    filters: ["wedding"],
+    city: "",
+    venueType: "",
+    caption: "Traditional Kalamkari floral details",
+    alt: "Traditional Kalamkari floral details",
+    filename: "traditional-kalamkari-floral-details.webp",
+    src: "/images/instagram-scraped/traditional-kalamkari-floral-details.webp",
+  },
+  {
+    id: "traditional-event-details",
+    functionName: "Traditional event details",
+    filters: ["all"],
+    city: "",
+    venueType: "",
+    caption: "Traditional event details",
+    alt: "Traditional event details",
+    filename: "traditional-event-details.webp",
+    src: "/images/instagram-scraped/traditional-event-details.webp",
+  },
+  {
+    id: "sangeet-neon-arches",
+    functionName: "Sangeet",
+    filters: ["sangeet", "sangeet-decor"],
+    city: "",
+    venueType: "",
+    caption: "Sangeet - clean geometric neon arches, red floral accents and printed aisle",
+    alt: "Sangeet clean geometric neon arches, red floral accents and printed aisle",
+    filename: "sangeet-neon-arches.webp",
+    src: "/images/instagram-scraped/sangeet-neon-arches.webp",
+    serviceSlug: "sangeet-decor",
+  },
+  {
+    id: "sangeet-starry-entrance",
+    functionName: "Sangeet",
+    filters: ["sangeet", "sangeet-decor"],
+    city: "",
+    venueType: "",
+    caption: "Sangeet - starry entrance and simple styling",
+    alt: "Sangeet starry entrance and simple styling",
+    filename: "sangeet-starry-entrance.webp",
+    src: "/images/instagram-scraped/sangeet-starry-entrance.webp",
+    serviceSlug: "sangeet-decor",
+  },
+  {
+    id: "wedding-mandap",
+    functionName: "Wedding",
+    filters: ["wedding", "wedding-decor"],
+    city: "",
+    venueType: "",
+    caption: "Traditional wedding mandap",
+    alt: "Traditional wedding mandap",
+    filename: "wedding-mandap.webp",
+    src: "/images/services/wedding-mandap.webp",
+    serviceSlug: "wedding-decor",
   },
 ];
 
@@ -497,20 +531,20 @@ export const workStories = [
     image: "/images/instagram-scraped/haldi-mangala-snanam-kalamkari-backdrop.webp",
     alt: "Kalamkari backdrop with soft colours and floral details",
     body:
-      "A traditional Kalamkari-stage setup can feature an orange Tree-of-Life panel, red peacock-and-couple artwork, dense red-orange florals and brass accents. These are elements seen in Samyoga's public work; they are not a claim that every event receives every element.",
+      "A traditional Kalamkari-stage setup can feature an orange Tree-of-Life panel, red peacock-and-couple artwork, dense red-orange florals and brass accents. Families can choose a simpler version or add complementary accents to suit their venue.",
   },
   {
     title: "Mangala Snanam at a lawn",
     image: "/images/instagram-scraped/mangala-snanam-marigold-welcome.webp",
     alt: "Mangala Snanam welcome styling with florals and marigold strings",
     body:
-      "An outdoor-lawn Mangala Snanam setup can carry marigold strings, banana leaf, mango leaves, coconut and flower baskets, with a personalised orange welcome board. Names on any board are confirmed and require permission before display.",
+      "An outdoor-lawn Mangala Snanam setup can carry marigold strings, banana leaf, mango leaves, coconut and flower baskets, with a personalised orange welcome board. Personalised name boards can include your family's name in English and Telugu, with spelling confirmed before printing.",
   },
   {
     title: "Pellikoduku at home",
     image: "/images/instagram-scraped/pellikoduku-marigold-brass.webp",
     alt: "Pellikoduku setup with marigold and brass accents",
     body:
-      "A Pellikoduku at home can include a Telugu name board, tall brass deepam stands, marigold, mridangam, banana stem, mango leaves, coconut and flower baskets. The exact list is confirmed per family and venue.",
+      "A Pellikoduku at home can include a Telugu name board, tall brass deepam stands, marigold, mridangam, banana stem, mango leaves, coconut and flower baskets. Families can choose which accents to include for their rituals and space.",
   },
 ];
